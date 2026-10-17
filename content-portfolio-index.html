@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Content leadership, AI systems, lifecycle email, writing, and audio work by Philip Amalong, VP Marketing at Freedom.">
+  <meta name="theme-color" content="#162c3d">
+  <meta property="og:title" content="Philip Amalong | Marketing and Growth Leadership, AI Systems, and Content">
+  <meta property="og:description" content="Content leadership, AI systems, lifecycle email, writing, and audio work by Philip Amalong.">
+  <meta property="og:type" content="website">
+  <!-- Add og:image and og:url before sharing the link. Without them a shared link shows no preview image. -->
+  <title>Philip Amalong | Marketing and Growth Leadership, AI Systems, and Content</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17212a;
+      --navy: #162c3d;
+      --blue: #284a61;
+      --blue-soft: #dfe8ed;
+      --paper: #f7f5ef;
+      --white: #fffdfa;
+      --muted: #63707a;
+      --line: #d4d9dc;
+      --yolk: #d58a16;
+      --yolk-dark: #9d6107;
+      --shadow: 0 18px 45px rgba(22, 44, 61, .10);
+      --radius: 18px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--yolk-dark); }
+    img { max-width: 100%; }
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 0;
+      background: var(--white); color: var(--ink); padding: .7rem 1rem; z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    /* Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 239, .94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(40, 74, 97, .12);
+    }
+    .nav-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .wordmark {
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--navy);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 18px; }
+    .nav-links a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--navy); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(213, 138, 22, .16), transparent 26rem),
+        linear-gradient(135deg, #132a3a 0%, #1d3a50 64%, #24495f 100%);
+      color: var(--white);
+      padding: 96px 0 76px;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 56px; align-items: end; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #f4bc5d;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    h1, h2, h3 { color: var(--navy); line-height: 1.12; }
+    h1 {
+      margin: 0;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.25rem, 8vw, 6.8rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+    }
+    .hero-title {
+      margin: 24px 0 0;
+      max-width: 760px;
+      color: #dce7ed;
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .hero-note { margin: 26px 0 0; max-width: 720px; color: #bccbd4; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--yolk); color: #1a242b; }
+    .button-primary:hover { background: #e09a2e; color: #111; }
+    .button-secondary { border-color: rgba(255,255,255,.36); color: var(--white); background: rgba(255,255,255,.04); }
+    .button-secondary:hover { border-color: rgba(255,255,255,.7); color: var(--white); }
+
+    .hero-card {
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 24px 60px rgba(0,0,0,.14);
+    }
+    .hero-card p { margin: 0; color: #d6e1e7; }
+    .hero-card strong { display: block; margin-bottom: 7px; color: var(--white); font-size: 1rem; }
+    .contact-list { display: grid; gap: 15px; margin-top: 22px; }
+    .contact-list a { color: #f0c36d; overflow-wrap: anywhere; }
+
+    /* Sections */
+    section { padding: 86px 0; }
+    section.compact { padding: 64px 0; }
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--yolk-dark);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+    .section-title {
+      margin: 0;
+      max-width: 850px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+    }
+    .section-intro { max-width: 790px; margin: 20px 0 0; color: var(--muted); font-size: 1.1rem; }
+
+    /* Stats */
+    .stats { margin-top: -34px; position: relative; z-index: 2; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .stat { padding: 27px 28px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 2.15rem; font-weight: 500; line-height: 1; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: .84rem; }
+
+    .split { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+    .pullquote {
+      border-left: 5px solid var(--yolk);
+      padding: 3px 0 3px 24px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      line-height: 1.42;
+    }
+    .clean-list { margin: 0; padding-left: 1.1rem; }
+    .clean-list li { padding-left: .45rem; margin-bottom: 14px; }
+
+    /* How I work */
+    .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .method { padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+    .method .step { color: var(--yolk-dark); font-weight: 800; font-size: .74rem; letter-spacing: .11em; text-transform: uppercase; }
+    .method h3 { margin: 8px 0 8px; font-size: 1.15rem; }
+    .method p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+    /* Case cards: problem / what I did / what came of it */
+    .alt { background: #edf1f2; border-block: 1px solid #dce3e6; }
+    .case {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(22,44,61,.055);
+      overflow: hidden;
+    }
+    .case-head { padding: 28px 30px 6px; }
+    .case-head .tool-label { color: var(--yolk-dark); font-size: .74rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .case-head h3 { margin: 10px 0 8px; font-size: 1.5rem; }
+    .case-head p { margin: 0; color: var(--muted); }
+    .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .case-col { padding: 22px 30px 28px; border-top: 1px solid var(--line); }
+    .case-col + .case-col { border-left: 1px solid var(--line); }
+    .case-col .label { display: block; margin-bottom: 8px; color: var(--navy); font-size: .74rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .case-col p { margin: 0 0 10px; font-size: .97rem; }
+    .case-col p:last-child { margin-bottom: 0; }
+    .case-col ul { margin: 0; padding-left: 1.05rem; font-size: .97rem; }
+    .case-col li { margin-bottom: 8px; }
+    .case-col li:last-child { margin-bottom: 0; }
+    .case-col.result { background: #f7f2e7; }
+    .case-note { padding: 16px 30px; border-top: 1px solid var(--line); background: var(--navy); color: #e4edf1; font-size: .95rem; }
+    .case-note strong { color: #f3bd60; }
+
+    .ai-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 34px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .ai-metric { padding: 24px 25px; border-right: 1px solid rgba(255,255,255,.14); }
+    .ai-metric:last-child { border-right: 0; }
+    .ai-metric strong { display: block; color: #f3bd60; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; line-height: 1; }
+    .ai-metric span { display: block; margin-top: 8px; color: #d5e0e6; font-size: .82rem; line-height: 1.35; }
+
+    /* Writing */
+    .writing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .writing-item {
+      display: block;
+      padding: 24px 25px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .writing-item:hover { transform: translateY(-2px); border-color: #aebdc6; box-shadow: 0 14px 28px rgba(22,44,61,.07); color: inherit; }
+    .writing-item .source { color: var(--yolk-dark); font-size: .73rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .writing-item h3 { margin: 9px 0 8px; font-size: 1.25rem; }
+    .writing-item p { margin: 0; color: var(--muted); }
+
+    /* Audio */
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 38px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(22,44,61,.055);
+    }
+    .card-number { color: var(--yolk-dark); font-weight: 800; font-size: .77rem; letter-spacing: .1em; }
+    .card h3 { margin: 10px 0 10px; font-size: 1.35rem; }
+    .card p { margin: 0 0 18px; color: var(--muted); }
+    .audio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .spotify-card { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .spotify-card h3 { margin: 4px 4px 13px; font-size: 1.05rem; }
+    iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+    .spotify-card .open { display: inline-block; margin: 12px 4px 3px; font-size: .87rem; font-weight: 700; }
+
+    details {
+      margin-top: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      overflow: hidden;
+    }
+    summary { cursor: pointer; padding: 22px 25px; color: var(--navy); font-weight: 800; }
+    .archive { padding: 0 25px 26px; columns: 2; column-gap: 44px; }
+    .archive a { display: block; break-inside: avoid; margin: 0 0 13px; color: var(--blue); }
+
+    /* Closing */
+    .closing { background: var(--navy); color: #dbe5ea; }
+    .closing .section-title { color: var(--white); }
+    .closing .section-intro { color: #bccbd4; }
+    .closing-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 50px; align-items: end; }
+    .closing-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+
+    footer { padding: 28px 0 42px; background: var(--navy); color: #9eb0ba; font-size: .82rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 25px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split, .closing-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 600px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .cards, .audio-grid, .method-grid { grid-template-columns: 1fr 1fr; }
+      .case-grid { grid-template-columns: 1fr; }
+      .case-col + .case-col { border-left: 0; }
+      .closing-links { justify-content: flex-start; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .wrap { width: min(calc(100% - 28px), var(--max)); }
+      .site-nav { position: static; }
+      .nav-inner { align-items: flex-start; padding: 17px 0; }
+      .nav-links { display: none; }
+      .hero { padding: 68px 0 58px; }
+      section { padding: 68px 0; }
+      .cards, .audio-grid, .writing-grid, .method-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 22px 19px; }
+      .case-head, .case-col, .case-note { padding-left: 20px; padding-right: 20px; }
+      .ai-metrics { grid-template-columns: 1fr 1fr; }
+      .ai-metric:nth-child(2) { border-right: 0; }
+      .ai-metric:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.14); }
+      .archive { columns: 1; }
+      footer .wrap { display: block; }
+    }
+    @media print {
+      .site-nav, .hero-actions, .spotify-card iframe, .closing-links { display: none; }
+      .hero { background: #fff; color: #000; padding: 30px 0; }
+      h1, .hero-title, .hero-note, .hero-card p, .hero-card strong { color: #000; }
+      section { padding: 35px 0; }
+      .card, .writing-item, .case, details { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Portfolio navigation">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top">Philip Amalong</a>
+      <div class="nav-links">
+        <a href="#method">How I work</a>
+        <a href="#leadership">Content</a>
+        <a href="#systems">AI systems</a>
+        <a href="#lifecycle">Email</a>
+        <a href="#writing">Writing</a>
+        <a href="#audio">Audio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h1>Philip<br>Amalong</h1>
+        <p class="hero-title">Marketing and Growth Leadership, AI Systems, and Content</p>
+        <p class="hero-note">I run marketing at Freedom, an app that blocks distracting apps and websites for more than 4 million people. That covers acquisition and paid media, lifecycle email, experiment analysis, analytics and leadership reporting, content, and the people who do the work. I also build the AI systems we use every week, from signup scoring and competitive reports to tools that track where Freedom appears in AI answers. Much of the job is checking whether a number is real before anyone acts on it.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#systems">See the system</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Contact information">
+        <strong>Content, Brand &amp; Audience Growth Leader</strong>
+        <p>VP Marketing at Freedom. Working producer, editor, and builder of behavior-change technology.</p>
+        <div class="contact-list">
+          <a href="mailto:pianist@music.org">pianist@music.org</a>
+          <a href="tel:+15134768395">513.476.8395</a>
+          <a href="https://www.linkedin.com/in/philipamalong">LinkedIn profile</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap stats" aria-label="Selected scale and outcomes">
+      <div class="stats-grid">
+        <div class="stat"><strong>4M+</strong><span>Freedom users</span></div>
+        <div class="stat"><strong>$5M</strong><span>ARR growth from launch</span></div>
+        <div class="stat"><strong>60</strong><span>Freedom Matters podcast episodes</span></div>
+        <div class="stat"><strong>25+</strong><span>AI systems and tools in use</span></div>
+      </div>
+    </div>
+
+    <section id="method" class="compact">
+      <div class="wrap">
+        <p class="section-kicker">How I work</p>
+        <h2 class="section-title">How I approach a project</h2>
+        <p class="section-intro">Most of the work below began as a recurring problem on Freedom's marketing team. I solved it by hand first, then built a tool or process so it stays solved. Each project is laid out the same way: the problem, what I did, and what changed.</p>
+        <div class="method-grid">
+          <div class="method">
+            <span class="step">Step 1</span>
+            <h3>Define the problem</h3>
+            <p>Usually it's weekly work that needs judgment, so it gets skipped or done differently each time.</p>
+          </div>
+          <div class="method">
+            <span class="step">Step 2</span>
+            <h3>Check the data</h3>
+            <p>Before building anything, I confirm the numbers measure what people think they measure. Several apparent drops at Freedom turned out to be tracking or definition changes.</p>
+          </div>
+          <div class="method">
+            <span class="step">Step 3</span>
+            <h3>Write down the rules</h3>
+            <p>Editing standards, product facts, and past mistakes go into files a person or a model can read, so the next run doesn't repeat the mistake.</p>
+          </div>
+          <div class="method">
+            <span class="step">Step 4</span>
+            <h3>Automate the routine parts</h3>
+            <p>Code and AI handle collection and first drafts. A person still approves anything that goes out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="alt">
+      <div class="wrap">
+        <p class="section-kicker">Content leadership</p>
+        <h2 class="section-title">Behavior-change content at scale</h2>
+        <p class="section-intro">For nearly a decade I've led Freedom's content and audience work on attention, digital wellbeing, and healthier technology habits. Most of our readers have already decided to change a habit and come to us for the next practical step.</p>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Editorial direction</span>
+            <h3>Building the content operation</h3>
+            <p>Blog, newsletter, lifecycle and product copy, App Store content, social, video, partnerships, and research-led campaigns.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>Freedom's readers are often reading while distracted, and content that lectures them or pads a simple answer loses them quickly. Keeping the blog, email, and app copy consistent about how the product works also took constant checking.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>Set one editorial standard across every channel: explain enough of the research to earn trust, give the reader a step they can take now, and never treat a difficult habit as a moral failure.</li>
+                <li>Hired and managed staff writers, creators, contractors, and agencies, and built the briefs, calendar, and review process behind them.</li>
+                <li>Created and produced <a href="https://podcasts.apple.com/us/podcast/freedom-matters/id1524733320">Freedom Matters</a>, a 60-episode interview series with writers, researchers, and thinkers on attention.</li>
+                <li>Worked with product, design, engineering, support, and analytics so content supported product use and retention, not only reach.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>Product facts, voice rules, and research standards are now written down in shared files anyone on the team can read, which is what made the AI work below possible. A piece written by a contractor, a model, or me goes through the same checks before it's published.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px">
+          <div class="pullquote">The best behavior-change content gives the reader a step they can take now. It explains enough of the research to earn trust and never turns a difficult habit into a moral failure.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="wrap">
+        <p class="section-kicker">AI systems and tools</p>
+        <h2 class="section-title">AI systems built for a lean marketing and growth team</h2>
+        <p class="section-intro">I've built more than 25 tools, skills, plugins, custom GPTs, scheduled reports, scoring systems, and product prototypes. Each one replaced a piece of weekly work that was being done inconsistently or not at all. People still make the decisions. The tools give them current information and keep a record of what was decided.</p>
+
+        <div class="ai-metrics" aria-label="Selected AI system scale">
+          <div class="ai-metric"><strong>25+</strong><span>AI systems, tools, and prototypes in use</span></div>
+          <div class="ai-metric"><strong>596</strong><span>live articles indexed so every AI-visibility fix names a real page</span></div>
+          <div class="ai-metric"><strong>16</strong><span>signals in the signup quality score, re-run on every weekly cohort</span></div>
+          <div class="ai-metric"><strong>3</strong><span>scheduled reports every week: competitive, leadership, and signup quality</span></div>
+        </div>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Editorial quality</span>
+            <h3>The Humanize skill and the freedom-content plugin</h3>
+            <p>Editing rules packaged so anyone on the team can apply them.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>AI drafts were fast and recognizably machine-written: em dashes everywhere, three-item lists, tidy punchline endings, and vocabulary nobody at Freedom uses. Every draft needed the same editing pass, and the corrections never carried over to the next one.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>Wrote a detailed taxonomy of AI writing failures from real editing passes, down to the sentence rhythms and spatial metaphors that survive a surface clean-up, and turned it into a Humanize skill with a mandatory six-step verification before any draft is returned.</li>
+                <li>Packaged it with research, citation-check, search-optimization, and publishing skills as the <strong>freedom-content</strong> plugin (now at version 1.4), which installs on any teammate's machine. Tools that depend on my own setup went into a separate plugin so the shared one never breaks.</li>
+                <li>Published an <strong>AI Tells Field Guide</strong> for the team in September 2026, so the same standard applies to writing nobody ran through a tool.</li>
+                <li>Added a <strong>Content Scan</strong> skill and an optimization playbook that turn search data into a ranked list of articles to update or rewrite.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>Each correction becomes a permanent rule, so the same mistake doesn't need fixing twice. Anyone on the team who installs the plugin gets the same voice rules, product facts, and research standards.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">AI-answer visibility</span>
+            <h3>AEO Watchdog, the OKF knowledge bundle, and llms.txt</h3>
+            <p>Tracks whether Freedom appears when people ask ChatGPT, Gemini, and other assistants about blocking distractions, and proposes fixes when it doesn't.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>A growing share of buyers ask an AI assistant instead of a search engine, and there was no way to know where Freedom appeared in those answers, why a competitor got cited instead, or whether a fix had any effect, and the tools that do measure it stop at a list of gaps.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>Built AEO Watchdog, which runs weekly, measures visibility across ChatGPT, Gemini, Perplexity, Google AI Overviews, and Claude, and separates two things that move independently: being named in an answer and being cited as a source under it.</li>
+                <li>Matched every gap to a live inventory of 596 published articles, including their headings and schema, so each fix names a real page and a specific change.</li>
+                <li>Published a knowledge bundle in Google's Open Knowledge Format (39 concepts covering the product, its playbooks, and comparisons) at freedom.to/okf, plus an llms.txt file at the root of the site, so AI crawlers read Freedom's own description of the product rather than a competitor's.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>Freedom now has a weekly measure of its visibility in AI answers and a prioritized list of fixes. Each run proposes a specific page change, and the next run checks whether that change made a difference. I approve which questions are tracked and every change before it goes live.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Competitive intelligence and leadership reporting</span>
+            <h3>Scheduled competitive and leadership reports</h3>
+            <p>Three scheduled reports: Monday competitive intelligence, Thursday leadership metrics, and a weekly signup quality score.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>Competitive research was rebuilt by hand before strategy conversations, and the leadership report was put together manually each week. Signup volume was tracked closely, but there was no measure of signup quality, so it was hard to tell whether a channel was bringing in users who would never convert.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>A Monday competitive report assembled from nine live sources (Appfigures, Ahrefs, Google News, the Meta Ads Library, Reddit, release notes, and AI-answer visibility among them) and in Google Drive by 8:15 a.m. Stale or missing data triggers a re-fetch, and a source that fails twice is reported as missing rather than guessed.</li>
+                <li>A weekly Meta ad teardown that clusters competitors' top-impression creative by hook and drafts counter-briefs for our own creative team.</li>
+                <li>A signup quality score built from 16 signals, with Hot, Warm, Cool, and Cold bands tied to observed conversion rates. It re-runs every week and produces activation and winback target lists in the same pass. Scoring was revised in October 2026 so the Cold band's conversion rate is now measured directly.</li>
+                <li>The Freedom Weekly, a leadership report with a permanent page per issue and an index of all issues, carrying longer-term averages, the iOS subscription flow from App Store Connect, and the status of live onboarding tests.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>Leadership gets a current view of competitors and the funnel every week without anyone assembling it. Rules from past mistakes are built in: app ratings are kept separate from written reviews, and metrics that mean different things to different teams are labeled separately.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Product and creative prototypes</span>
+            <h3>Focus Coach, Sage, and other prototypes</h3>
+            <p>Concepts built far enough to judge before anyone commits engineering time.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>Product ideas are hard to judge from a description, and engineering time is limited. For AI features, the question is whether they help at a specific moment, such as when a user is about to end a focus session early.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li><strong>Freedom Focus Coach</strong>: a prototype that reads the user's session context when they try to end early, diagnoses the friction, and offers a smaller version of the task instead of letting them quit.</li>
+                <li><strong>Sage</strong>: an in-browser engine that generates low-salience focus music in real time for the exact length of a work session, through about 25 iterations and a device-side version.</li>
+                <li>A Veo animation skill, AI ad-production workflows, review mining across 6,141 App Store reviews, and six company hackathon concepts spanning content, App Store optimization, landing pages, and adaptive audio.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>Product discussions can start from a working demo built on real session data. One hackathon concept, AEO Watchdog, went into production, and the landing-page concept was used to build a student page for a university partnership in 2026.</p>
+            </div>
+          </div>
+          <div class="case-note"><strong>Human review:</strong> none of these tools publish on their own. A person approves every report, draft, and page change first, and any outreach to another person is done by a person.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lifecycle" class="alt">
+      <div class="wrap">
+        <p class="section-kicker">Email</p>
+        <h2 class="section-title">Lifecycle email and the newsletter</h2>
+        <p class="section-intro">Freedom's lifecycle email runs in Braze and the monthly newsletter goes out through SendGrid. In 2026 I started rebuilding both, with one question for every message: what does it give the customer, alongside any sales ask?</p>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Braze lifecycle rebuild · 2026</span>
+            <h3>Rebuilding the lifecycle sequence</h3>
+            <p>Audit, keep-or-kill decisions, and a full set of new templates for the signup, trial, and winback stages.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>The lifecycle program had grown by additions over several years. Some messages overlapped, and email now shares a Braze volume limit with newly added in-app banners and content cards.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>Audited every live message and built a map of the rebuilt sequence by stage and platform.</li>
+                <li>Designed and coded 44 email mockups with a shared asset set, built to read well in both light and dark mode.</li>
+                <li>Modeled Braze credit capacity so the rebuilt volume fits under the shared ceiling, with Freedom for Teams email counted but left unchanged.</li>
+                <li>Rewrote the trial sequence around the value of Premium and added real App Store reviews under each call to action.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>The program is now a documented sequence with a stated reason for every message, reviewed as a proposal before anything is built. Trial-stage sends wait on a separate live test of the trial length, so the two changes can be read apart.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Weekly digest · prototype, 2026</span>
+            <h3>Your Week with Freedom</h3>
+            <p>A weekly email that shows each user what they did with their attention: sessions run, change from last week, devices protected, and lifetime hours of attention recovered.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>People use Freedom on faith. A session starts, the distractions go quiet, and the time they got back is invisible. Nothing in their week shows them what the product did for them, and the usual fix, an in-app dashboard with a streak, would turn Freedom into one more thing to check.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>Specified a once-a-week email, Monday to Sunday, built from per-user counters Freedom already stores and verified against the real data.</li>
+                <li>Designed the variants: a free-plan version where the scheduled-sessions line reads zero next to the user's real on-demand count, and a winback module for roughly 27,700 lapsed-trial users whose scheduled sessions are still on their accounts.</li>
+                <li>Built the templates and a working demo, and wrote the feasibility assessment for building it in Braze.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>The upgrade pitch is the user's own numbers next to what Premium adds. One email covers upsell, re-engagement, and winback, which would otherwise be three separate campaigns.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <div class="case-head">
+            <span class="tool-label">Newsletter · monthly</span>
+            <h3>Freedom Matters newsletter</h3>
+            <p>Every new signup is added to the list automatically.</p>
+          </div>
+          <div class="case-grid">
+            <div class="case-col">
+              <span class="label">The problem</span>
+              <p>Issues were built one at a time, so layout and structure varied from month to month, and there was no way to read an issue on the web after it was sent.</p>
+            </div>
+            <div class="case-col">
+              <span class="label">What I did</span>
+              <ul>
+                <li>Built a modular template with an 11-module library, a Premium-subscriber variant, a Braze in-app version, and a per-issue checklist, and produced the monthly issues from it since June 2026.</li>
+                <li>Prototyped and scoped a view-on-web version of each issue.</li>
+              </ul>
+            </div>
+            <div class="case-col result">
+              <span class="label">What changed</span>
+              <p>Each issue is assembled from the same modules, so every month looks like the same publication. The web view is scoped and is the next piece.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="wrap">
+        <p class="section-kicker">Selected writing</p>
+        <h2 class="section-title">Articles and essays</h2>
+        <p class="section-intro">A selection of published pieces, from research explainers and product comparisons to opinion essays.</p>
+
+        <div class="writing-grid">
+          <a class="writing-item" href="https://freedom.to/blog/freedom-vs-brick/">
+            <span class="source">Freedom · August 2026</span>
+            <h3>Freedom vs Brick: Similar Goal, Two Very Different Tools</h3>
+            <p>A product comparison written to be fair to the competitor, so the reader trusts the parts where Freedom comes out ahead.</p>
+          </a>
+          <a class="writing-item" href="https://freedom.to/blog/ai-agent-burnout/">
+            <span class="source">Freedom · July 2026</span>
+            <h3>Managing AI Agents Is Still a Full-Time Job</h3>
+            <p>On why delegating work to AI doesn't free up attention the way people expect, and what to do about it.</p>
+          </a>
+          <a class="writing-item" href="https://freedom.to/blog/ai-brain-rot/">
+            <span class="source">Freedom · June 2026</span>
+            <h3>AI Brain Rot: What It Is, What the MIT Study Found, and How to Fix It</h3>
+            <p>A research-led article about cognitive offloading and practical ways to use AI without handing over the thinking.</p>
+          </a>
+          <a class="writing-item" href="https://freedom.to/blog/freedom-in-the-washington-post-2026/">
+            <span class="source">Freedom · April 2026</span>
+            <h3>From Study to Headline: Freedom in The Washington Post</h3>
+            <p>Turns a published digital-behavior study and major press coverage into a clear story for a broad audience.</p>
+          </a>
+          <a class="writing-item" href="https://www.linkedin.com/pulse/mute-dashboard-do-something-philip-amalong/">
+            <span class="source">LinkedIn · December 2016</span>
+            <h3>Mute the Dashboard and Do Something</h3>
+            <p>A direct essay for marketers about the difference between measuring work and doing it.</p>
+          </a>
+          <a class="writing-item" href="https://philamalong.medium.com/why-do-musicians-make-music-9655bcc502e4">
+            <span class="source">Medium · January 2021</span>
+            <h3>Why Do Musicians Make Music?</h3>
+            <p>A long-form analysis of streaming economics, artist value, and a fairer industry model.</p>
+          </a>
+          <a class="writing-item" href="https://freedom.to/blog/generative-ai-and-the-arc-of-happiness-dr-paul-marsden/">
+            <span class="source">Freedom · April 2023</span>
+            <h3>Generative AI and the ARC of Happiness</h3>
+            <p>An interview-led piece on autonomy, relatedness, competence, and using generative AI thoughtfully.</p>
+          </a>
+          <a class="writing-item" href="https://freedom.to/blog/productivity-leads-to-joy/">
+            <span class="source">Freedom · April 2016</span>
+            <h3>Productivity’s Ultimate Reward: The Joy of Creating</h3>
+            <p>An early point of view on focus, creative work, and why productivity is worth pursuing.</p>
+          </a>
+        </div>
+
+        <details>
+          <summary>View the complete Freedom writing index</summary>
+          <div class="archive">
+            <a href="https://freedom.to/blog/freedom-vs-brick/">Freedom vs Brick: Similar Goal, Two Very Different Tools</a>
+            <a href="https://freedom.to/blog/ai-agent-burnout/">Managing AI Agents Is Still a Full-Time Job</a>
+            <a href="https://freedom.to/blog/ai-brain-rot/">AI Brain Rot</a>
+            <a href="https://freedom.to/blog/freedom-in-the-washington-post-2026/">From Study to Headline: Freedom in The Washington Post</a>
+            <a href="https://freedom.to/blog/freedom-vs-bepresent/">Freedom vs BePresent</a>
+            <a href="https://freedom.to/blog/freedom-and-4-hour-workweek/">The 4-Hour Workweek and Freedom</a>
+            <a href="https://freedom.to/blog/how-to-block-ads-with-freedom/">How to Block Ads with Freedom</a>
+            <a href="https://freedom.to/blog/generative-ai-and-the-arc-of-happiness-dr-paul-marsden/">Generative AI and the ARC of Happiness</a>
+            <a href="https://freedom.to/blog/free-coffee-shop-sounds/">Free Coffee Shop Sounds</a>
+            <a href="https://freedom.to/blog/free-timer-for-work-and-study/">Free Timer for Work and Study</a>
+            <a href="https://freedom.to/blog/free-focus-music/">Free Focus Music</a>
+            <a href="https://freedom.to/blog/new-focus-sounds-now-on-the-freedom-dashboard/">New Focus Sounds: Now on the Freedom Dashboard</a>
+            <a href="https://freedom.to/blog/covid-19-work-from-home-resources/">COVID-19: Free Work-From-Home Resources for Focus and Calm</a>
+            <a href="https://freedom.to/blog/how-to-block-websites-on-chromebooks-and-linux-devices/">How to Block Websites on Chromebooks and Linux Devices</a>
+            <a href="https://freedom.to/blog/be-hyper-focused-with-block-all-except-freedoms-website-exceptions-feature/">Focus Better with Freedom’s Website Exceptions Feature</a>
+            <a href="https://freedom.to/blog/5-ambient-sound-apps-focus-productivity/">5 Ambient Sound Apps for Focus and Productivity</a>
+            <a href="https://freedom.to/blog/manifesto/">MANIFESTO</a>
+            <a href="https://freedom.to/blog/how-to-block-pokemongo/">How to Block Pokémon Go</a>
+            <a href="https://freedom.to/blog/productivity-leads-to-joy/">Productivity’s Ultimate Reward: The Joy of Creating</a>
+            <a href="https://freedom.to/blog/author/toccare/">View the Freedom author archive</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="alt" id="audio">
+      <div class="wrap">
+        <p class="section-kicker">Audio and music</p>
+        <h2 class="section-title">Audio work</h2>
+        <p class="section-intro">I'm a working pianist and producer as well as a marketer. My audio work includes interview production, original scoring, music designed for concentration, and playlist curation.</p>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-number">PODCAST</span>
+            <h3><a href="https://podcasts.apple.com/us/podcast/freedom-matters/id1524733320">Freedom Matters</a></h3>
+            <p>Created and produced 60 episodes, including guest development, interviews, editing, original theme music, and episode scoring. The transcripts now feed a quote library for Freedom's email.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">BROADCAST</span>
+            <h3><a href="https://www.pbs.org/show/sonark-sessions/">Sonark Sessions: Live from the Barn</a></h3>
+            <p>Co-producer of a public-television performance series, covering booking, artist relationships, partner management, and delivery.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">FUNCTIONAL MUSIC</span>
+            <h3>Focus music and adaptive sound</h3>
+            <p>Developed and curated music meant to support concentration without demanding it, including Freedom Focus Music and the Sage generative engine described above.</p>
+          </article>
+        </div>
+
+        <div class="audio-grid">
+          <div class="spotify-card">
+            <h3>Philip Amalong, composer &amp; producer</h3>
+            <iframe title="Spotify playlist: Philip Amalong, composer and producer" src="https://open.spotify.com/embed/playlist/7l4EIDCwUkQhL8G9mKz24L?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <a class="open" href="https://open.spotify.com/playlist/7l4EIDCwUkQhL8G9mKz24L">Open in Spotify</a>
+          </div>
+          <div class="spotify-card">
+            <h3>Philip Amalong, pianist</h3>
+            <iframe title="Spotify playlist: Philip Amalong, pianist" src="https://open.spotify.com/embed/playlist/2eB4G55TkAfjYmeXrf9w5u?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <a class="open" href="https://open.spotify.com/playlist/2eB4G55TkAfjYmeXrf9w5u">Open in Spotify</a>
+          </div>
+          <div class="spotify-card">
+            <h3>Philip Amalong, producer</h3>
+            <iframe title="Spotify playlist: Philip Amalong, producer" src="https://open.spotify.com/embed/playlist/1WgG41SqQFBrYA5gAkgwHh?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <a class="open" href="https://open.spotify.com/playlist/1WgG41SqQFBrYA5gAkgwHh">Open in Spotify</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compact">
+      <div class="wrap split">
+        <div>
+          <p class="section-kicker">Leadership and delivery</p>
+          <h2 class="section-title">Leadership experience</h2>
+        </div>
+        <div>
+          <ul class="clean-list">
+            <li>Built a seven-person product marketing team at ReverbNation, and at Freedom manage staff, contractors, agencies, and creative partners, including hiring a creative growth lead in 2026.</li>
+            <li>Spent ten years as a professor and department chair, then co-founded a creator education platform that was acquired by Steinway.</li>
+            <li>Have worked across product, engineering, customer success, executives, researchers, artists, brands, labels, orchestras, and broadcast partners.</li>
+            <li>Stay close enough to the work to edit the difficult paragraph myself and to question a claim before it goes out.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="wrap closing-grid">
+        <div>
+          <p class="section-kicker" style="color:#f2b956">Contact</p>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-intro">Based in Chapel Hill, North Carolina. Available by email, phone, or LinkedIn.</p>
+        </div>
+        <div class="closing-links">
+          <a class="button button-primary" href="mailto:pianist@music.org">Email Philip</a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/philipamalong">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Philip Amalong</span>
+      <span>Content, editorial systems, practical AI, and audio work</span>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details').forEach((item) => { item.open = true; });
+    });
+  </script>
+</body>
+</html>
