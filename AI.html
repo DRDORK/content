@@ -140,6 +140,7 @@ section { padding: 84px 0 }
 .case-card ul { margin: 0; padding-left: 1.1rem }
 .case-card li { margin-bottom: 8px }
 .case-card .outcome { margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--yolk); background: #f7f0e2; color: var(--navy); font-size: .9rem }
+.case-card .case-label { display: block; margin: 16px 0 6px; color: var(--navy); font-size: .74rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase }
 .business-value { margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--green); background: #edf4f1; color: var(--navy); font-size: .92rem }
 .business-value strong { color: #245646 }
 
@@ -237,6 +238,101 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   .feature-copy, .feature-side { padding: 28px }
   footer .wrap { display: block }
 }
+/* ---- 2026-11 visual refresh: color, contrast, highlights ---- */
+:root {
+  --plum: #6a4c7d;
+  --teal: #1f7a7a;
+  --coral: #c25a3c;
+}
+.acc-1 { --acc: var(--blue2); --acc-soft: #e3edf3 }
+.acc-2 { --acc: var(--green); --acc-soft: #e2efe9 }
+.acc-3 { --acc: var(--yolk-dark); --acc-soft: #f8ecd6 }
+.acc-4 { --acc: var(--plum); --acc-soft: #ece5f1 }
+
+/* case studies sit on a tinted band so white cards pop */
+#cases { background: linear-gradient(180deg, #e7eef1 0%, #f1efe8 100%); border-block: 1px solid #d8e1e5 }
+
+.case-card { position: relative; padding: 0 30px 28px; border-top: 0; overflow: hidden; display: flex; flex-direction: column; min-width: 0 }
+.case-card::before { content: ""; display: block; height: 7px; margin: 0 -30px 24px; background: var(--acc, var(--yolk)) }
+.case-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 6px }
+.case-titles { min-width: 0 }
+.case-card .case-kicker { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--acc-soft, #f7f0e2); color: var(--acc, var(--yolk-dark)); font-size: .7rem }
+.case-card h3 { margin: 12px 0 4px }
+.case-stat { flex: 0 0 auto; max-width: 170px; padding: 12px 14px; border-radius: 14px; background: var(--acc, var(--navy)); color: #fff; text-align: right }
+.case-stat strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 2.3rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.case-stat span { display: block; margin-top: 6px; font-size: .72rem; line-height: 1.3; opacity: .92 }
+.case-card .case-label { color: var(--acc, var(--navy)) }
+.case-card p.problem { color: var(--ink); font-size: 1.02rem }
+.case-card p.built { color: var(--ink) }
+.case-card li::marker { color: var(--acc, var(--yolk)) }
+.case-card li strong, .case-card p strong { color: var(--navy) }
+
+details.how { margin: 4px 0 6px; border: 1px solid var(--line); border-radius: 12px; background: #fbfaf6 }
+details.how > summary { cursor: pointer; list-style: none; padding: 11px 14px; color: var(--acc, var(--navy)); font-size: .86rem; font-weight: 800; letter-spacing: .02em }
+details.how > summary::-webkit-details-marker { display: none }
+details.how > summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; border-radius: 50%; background: var(--acc, var(--navy)); color: #fff; font-size: .9rem; line-height: 1 }
+details.how[open] > summary::before { content: "\2212" }
+details.how > summary:focus-visible { outline: 2px solid var(--acc, var(--navy)); outline-offset: 2px; border-radius: 12px }
+details.how[open] { padding-bottom: 6px }
+details.how > ul, details.how > p { margin: 0 16px 10px !important; font-size: .94rem }
+
+.case-card .business-value { margin-top: auto; padding: 16px 18px; border-left: 0; border-radius: 12px; background: var(--navy); color: #e4ecf0; font-size: .95rem }
+.case-card .business-value strong { display: block; margin-bottom: 4px; color: #f2c16c; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase }
+.case-card details.how, .case-card .case-label { flex: 0 0 auto }
+.case-card .business-value { margin-top: auto }
+.case-card > :nth-last-child(2) { margin-bottom: 18px }
+
+/* scope + value cards: colored tops and label pills */
+.scope-card { border-top: 5px solid var(--blue2) }
+.scope-grid .scope-card:nth-child(4n+2) { border-top-color: var(--green) }
+.scope-grid .scope-card:nth-child(4n+3) { border-top-color: var(--yolk) }
+.scope-grid .scope-card:nth-child(4n+4) { border-top-color: var(--plum) }
+.scope-label { padding: 3px 9px; border-radius: 999px; background: #f6ecd9 }
+
+/* stats strip: colored numbers */
+.stat strong { color: var(--blue2) }
+.stat:nth-child(2) strong { color: var(--green) }
+.stat:nth-child(3) strong { color: var(--yolk-dark) }
+.stat:nth-child(4) strong { color: var(--plum) }
+
+/* writing cards: colored source pill */
+.writing-item .source { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #f6ecd9 }
+.writing-item:hover { border-color: var(--yolk) }
+
+@media (max-width: 640px) {
+  .case-card { padding: 0 20px 22px }
+  .case-card::before { margin: 0 -20px 20px }
+  .case-head { flex-direction: column }
+  .case-stat { max-width: none; width: 100%; text-align: left; display: flex; align-items: baseline; gap: 12px }
+  .case-stat span { margin-top: 0 }
+}
+
+.layer .eg { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: rgba(242,193,108,.12); color: #f3dcb0; font-size: .84rem; line-height: 1.45 }
+.layer .eg b { color: #f2c16c }
+.layer { display: flex; flex-direction: column }
+.layer .eg { margin-top: auto }
+.layer ul { margin-bottom: 16px }
+
+/* ---- API connections ---- */
+.api-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 40px }
+.api-group { min-width: 0; padding: 22px; background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--blue2); border-radius: var(--radius) }
+.api-group:nth-child(2) { border-top-color: var(--green) }
+.api-group:nth-child(3) { border-top-color: var(--yolk) }
+.api-group:nth-child(4) { border-top-color: var(--plum) }
+.api-group h3 { margin: 0 0 12px; color: var(--navy); font-size: 1.05rem }
+.api-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+.api-group li strong { display: block; color: var(--navy); font-size: .95rem }
+.api-group li span { display: block; color: var(--muted); font-size: .84rem; line-height: 1.4 }
+.api-compare { margin-top: 28px; border-radius: 24px; background: var(--navy); color: #dce6eb; padding: 32px; box-shadow: var(--shadow) }
+.api-compare-head h3 { margin: 0 0 8px; color: var(--white); font-size: 1.45rem }
+.api-compare-head p { margin: 0; max-width: 860px; color: #bfcdd5; font-size: .95rem }
+.api-why-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 24px }
+.api-why { min-width: 0; padding: 16px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12) }
+.api-why strong { display: block; color: #f2c16c; font-size: .92rem }
+.api-why p { margin: 6px 0 0; color: #c9d6dd; font-size: .84rem; line-height: 1.45 }
+@media (max-width: 1000px) { .api-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } .api-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 600px) { .api-grid, .api-why-grid { grid-template-columns: 1fr } .api-compare { padding: 22px } }
+.nocaps { text-transform: none }
 </style>
 </head>
 
@@ -250,6 +346,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
       <a href="#scope">Scope</a>
       <a href="#value">Value</a>
       <a href="#system">System</a>
+      <a href="#data">Data</a>
       <a href="#cases">Case studies</a>
       <a href="#products">Product</a>
       <a href="#work">Selected work</a>
@@ -287,7 +384,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   <div class="stats-grid">
     <div class="stat"><strong>4M+</strong><span>users on the product I work on</span></div>
     <div class="stat"><strong>2,000+ / day</strong><span>new signups moving through the funnel</span></div>
-    <div class="stat"><strong>14</strong><span>scheduled jobs running unattended</span></div>
+    <div class="stat"><strong>16</strong><span>scheduled jobs running unattended</span></div>
     <div class="stat"><strong>9</strong><span>live sources feeding the Monday competitive report</span></div>
   </div>
 </div>
@@ -296,48 +393,48 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <section id="scope">
   <div class="wrap">
     <p class="section-kicker">Scope</p>
-    <h2 class="section-title">AI across the whole business, not one corner of it</h2>
-    <p class="section-intro">Research, growth, analytics, competitive intelligence, lifecycle, search, content, product and creative work. The method is the same everywhere. I start with work that repeats every week and takes real judgment to do well. Then I check that the underlying data means what everyone assumes it means, write the rules down, hand the repetitive part to code, and keep the calls that need a person in front of a person.</p>
+    <h2 class="section-title">What I use AI for</h2>
+    <p class="section-intro">Mostly the weekly work that takes judgment and eats a day: research, reporting, analysis, search, email, and product ideas. I automate the routine part and keep people on the decisions.</p>
     <div class="scope-grid">
       <article class="scope-card">
-        <span class="scope-label">Research &amp; intelligence</span>
-        <h3>Live research and market intelligence</h3>
-        <p>Competitor monitoring, AI-answer visibility, news, app reviews, search demand and research write-ups. Where a source is thin or missing, the conclusion says so instead of smoothing over it.</p>
+        <span class="scope-label">Research</span>
+        <h3>Knowing what competitors did this week</h3>
+        <p>App store changes, new ads, pricing moves, reviews, and news, gathered every Monday. If a source fails, the report says so instead of guessing.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Growth &amp; analytics</span>
-        <h3>Numbers someone can act on</h3>
-        <p>Signup quality, cohorts, activation, channel economics, churn and the weekly leadership report. Each one is built backward from the decision it is supposed to inform.</p>
+        <span class="scope-label">Analytics</span>
+        <h3>Knowing which signups will pay</h3>
+        <p>Signup quality, churn, return on each ad channel, and ad tests, each built around the decision it informs.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">AEO, SEO &amp; publishing</span>
-        <h3>Closing search and AI-answer gaps</h3>
-        <p>Finding the questions buyers put to AI assistants, measuring where we come up, and tying every gap back to a page, schema fix, internal link or staged draft.</p>
+        <span class="scope-label">Search &amp; AI answers</span>
+        <h3>Showing up when people ask ChatGPT</h3>
+        <p>Finding the questions buyers ask AI assistants, checking whether Freedom appears, and fixing the specific page when it doesn't.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Product &amp; creative</span>
-        <h3>AI in the product</h3>
-        <p>Behavior-change coaching, adaptive focus music, personalized lifecycle ideas and other places where the model responds to what a user is doing in the session.</p>
+        <span class="scope-label">Product</span>
+        <h3>AI features customers use</h3>
+        <p>A focus coach, music generated in real time for the length of each session, and a weekly email built from each user's own data.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Knowledge systems</span>
-        <h3>What the company knows, written down</h3>
-        <p>Product facts, research, metric definitions and past mistakes are stored with the tools that need them, in formats an agent can read directly rather than only as prompt context. Fix something once and the next run starts from the fix.</p>
+        <span class="scope-label">Company knowledge</span>
+        <h3>Fix a mistake once</h3>
+        <p>Product facts, metric definitions, and past mistakes live in files every tool reads, so a correction carries into every later run.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Skills, plugins &amp; GPTs</span>
-        <h3>Judgment you can reuse</h3>
-        <p>Editing rules, research standards, AEO logic, citation checks, competitive context and publishing know-how get packaged so a new project starts with them already loaded. The judgment still belongs to a person. It doesn't have to be re-explained every time.</p>
+        <span class="scope-label">Skills &amp; plugins</span>
+        <h3>The team's standards, built into the tools</h3>
+        <p>Writing rules, research standards, and publishing steps come preloaded, so nobody re-explains them for each new project.</p>
       </article>
       <article class="scope-card">
         <span class="scope-label">Automation</span>
-        <h3>Jobs that run on their own</h3>
-        <p>Python, bash, launchd, scheduled AI tasks and APIs handle the recurring collection and production work, then save their state for the next run.</p>
+        <h3>Work that runs on a schedule</h3>
+        <p>Code and scheduled AI tasks pull the data and draft the output each week, and pick up where the last run left off.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Governance</span>
-        <h3>What gets checked before anything runs alone</h3>
-        <p>Freshness checks, source verification, safe reruns, saved decisions and human review. Without them, a job keeps producing confident-looking output long after its inputs have gone bad.</p>
+        <span class="scope-label">Checks</span>
+        <h3>A person signs off</h3>
+        <p>Every job checks that its data is fresh before it writes anything, and nothing goes out until a person approves it.</p>
       </article>
     </div>
   </div>
@@ -348,27 +445,27 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   <div class="wrap">
     <p class="section-kicker">Business value</p>
     <h2 class="section-title">What the systems are for</h2>
-    <p class="section-intro">Four things: more growth, better decisions, less work done twice, and a product that does more for the person using it.</p>
+    <p class="section-intro">More customers, faster decisions, fewer hours on repeat work, and a better product.</p>
     <div class="scope-grid">
       <article class="scope-card">
-        <span class="scope-label">Growth &amp; distribution</span>
-        <h3>Finding where growth leaks</h3>
-        <p>Where acquisition, search visibility, conversion or retention is losing people, and the specific work that would change it.</p>
+        <span class="scope-label">Growth</span>
+        <h3>Finding the next growth lever</h3>
+        <p>Where the next customers will come from, across paid, search, and AI answers, and the specific work that brings them in. Retention follows, so the customers we win stay.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Strategy &amp; direction</span>
-        <h3>Better input for the strategy call</h3>
-        <p>Market, customer, competitor and product signals arrive together and already current, so a strategy conversation doesn't start with two weeks of catch-up research.</p>
+        <span class="scope-label">Decisions</span>
+        <h3>Strategy meetings start with current facts</h3>
+        <p>Market, customer, and competitor information is already gathered and up to date, so nobody spends two weeks catching up first.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Operating leverage</span>
-        <h3>Less work done twice</h3>
-        <p>Collection, scoring, synthesis and production run on a schedule. Definitions, corrections and past decisions come with them, so nothing gets rebuilt from scratch each cycle.</p>
+        <span class="scope-label">Time</span>
+        <h3>Hours back every week</h3>
+        <p>Reports and scoring that used to be rebuilt by hand now run on their own, with past decisions and corrections built in.</p>
       </article>
       <article class="scope-card">
-        <span class="scope-label">Product value</span>
-        <h3>AI the customer benefits from</h3>
-        <p>Customer-facing AI that starts from real product context instead of general advice, prototyped far enough to judge before anyone commits engineering time.</p>
+        <span class="scope-label">Product</span>
+        <h3>Features worth building</h3>
+        <p>AI product ideas built on real usage data and prototyped far enough to judge before engineering commits time.</p>
       </article>
     </div>
   </div>
@@ -379,65 +476,90 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   <div class="wrap">
     <p class="section-kicker">The system</p>
     <h2 class="section-title">How the parts fit together</h2>
-    <p class="section-intro">Business data feeds a shared layer of facts and rules. Scheduled code and AI do the repeatable part. Every run ends in something specific: a report, a dashboard, a ticket, a target list, a staged page. When one of them turns out to be wrong, the fix gets written into the rules rather than remembered.</p>
-
+    <p class="section-intro">Every system on this page works in the same four steps. To make it concrete, each step below also shows what happens for the Monday competitor report.</p>
     <div class="system">
       <div class="system-row">
         <div class="layer">
-          <span class="num">01 · INPUTS</span>
-          <h3>Live business data</h3>
-          <p>It starts with data the company already collects.</p>
+          <span class="num">01 · IN</span>
+          <h3>What comes in</h3>
+          <p>Data the company already has.</p>
           <ul>
-            <li>GA4, Mixpanel, RevenueCat, Intercom, Braze</li>
-            <li>Ahrefs, Appfigures, App Store Connect</li>
-            <li>Meta Ads, Google News, Reddit</li>
-            <li>Webflow, Linear and product data</li>
+            <li>Signups, purchases, and app usage (GA4, Mixpanel, RevenueCat, Intercom, Kochava)</li>
+            <li>App store rankings and reviews (Appfigures, App Store Connect)</li>
+            <li>Ad spend and results (Google Ads, Apple Ads, Meta)</li>
+            <li>Search and AI-answer data (Ahrefs, Search Console)</li>
+            <li>News, Reddit, and competitor sites</li>
           </ul>
+          <p class="eg"><b>Monday report:</b> competitor ratings, new ads, and price changes.</p>
         </div>
         <div class="arrow" aria-hidden="true">&rarr;</div>
         <div class="layer">
-          <span class="num">02 · KNOWLEDGE</span>
-          <h3>Shared facts and rules</h3>
-          <p>Every job reads from the same definitions and standards.</p>
+          <span class="num">02 · RULES</span>
+          <h3>What every job knows</h3>
+          <p>One shared set of facts, so every tool gives the same answer.</p>
           <ul>
-            <li>Product truth and business context</li>
-            <li>Research libraries and evidence flags</li>
-            <li>Voice, humanization and publishing rules</li>
-            <li>Known failure modes and locked definitions</li>
+            <li>What Freedom is, what it costs, and how it differs by platform</li>
+            <li>What each metric means, so two reports can't disagree</li>
+            <li>How we write, and the words we avoid</li>
+            <li>Mistakes already caught, so they stay fixed</li>
           </ul>
+          <p class="eg"><b>Monday report:</b> which competitors count, and why a star rating isn't a written review.</p>
         </div>
         <div class="arrow" aria-hidden="true">&rarr;</div>
         <div class="layer">
-          <span class="num">03 · AUTOMATION</span>
-          <h3>Scheduled code and AI</h3>
-          <p>The tool changes with the job. Plenty of steps are cheaper and steadier as plain code than as a model call.</p>
+          <span class="num">03 · WORK</span>
+          <h3>Who does the work</h3>
+          <p>Plain code where it's cheaper and more reliable. AI where the job takes judgment.</p>
           <ul>
-            <li>Python and bash scheduled jobs</li>
-            <li>Claude scheduled tasks</li>
-            <li>Skills, plugins and custom GPTs</li>
-            <li>Scoring, discovery and synthesis layers</li>
+            <li>Scripts that pull data on a schedule</li>
+            <li>Claude tasks that read, score, and draft</li>
+            <li>Skills and plugins the team runs on demand</li>
           </ul>
+          <p class="eg"><b>Monday report:</b> scripts pull each source by 8 a.m., then Claude writes the report.</p>
         </div>
         <div class="arrow" aria-hidden="true">&rarr;</div>
         <div class="layer">
-          <span class="num">04 · ACTION</span>
-          <h3>Where the work ends up</h3>
-          <p>Each run produces something a person opens and acts on.</p>
+          <span class="num">04 · OUT</span>
+          <h3>What comes out</h3>
+          <p>Something a person opens and acts on.</p>
           <ul>
-            <li>Executive reports and dashboards</li>
-            <li>Prioritized tickets and backlogs</li>
-            <li>Lifecycle lists and user attributes</li>
-            <li>Staged content, templates and prototypes</li>
+            <li>Weekly reports and dashboards</li>
+            <li>Tickets with an owner</li>
+            <li>Lists for email campaigns</li>
+            <li>Draft pages, ready for review</li>
           </ul>
+          <p class="eg"><b>Monday report:</b> a report in Google Drive by 8:15 with three to five actions, each with an owner.</p>
         </div>
       </div>
       <div class="principles">
-        <div class="principle"><strong>State</strong><span>What was decided last week is still decided this week.</span></div>
-        <div class="principle"><strong>Freshness</strong><span>Old data triggers a re-fetch before anything gets written.</span></div>
-        <div class="principle"><strong>Safe reruns</strong><span>A failed run can be repeated without doing damage.</span></div>
-        <div class="principle"><strong>Human gate</strong><span>Nothing publishes until a person approves it.</span></div>
-        <div class="principle"><strong>Learning</strong><span>A mistake gets fixed once and written down.</span></div>
+        <div class="principle"><strong>Remembers</strong><span>Last week's decisions still apply this week.</span></div>
+        <div class="principle"><strong>Checks its data</strong><span>Stale data gets pulled again before anything is written.</span></div>
+        <div class="principle"><strong>Safe to rerun</strong><span>A failed run can be repeated without breaking anything.</span></div>
+        <div class="principle"><strong>A person approves</strong><span>Nothing goes out until someone signs off.</span></div>
+        <div class="principle"><strong>Learns</strong><span>A mistake gets fixed once and stays fixed.</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- api connections -->
+<section id="data" class="alt">
+  <div class="wrap">
+    <p class="section-kicker">Data connections</p>
+    <h2 class="section-title">Direct API connections</h2>
+    <p class="section-intro">Most AI tools reach a company's data through MCP connectors, which work inside a chat. I connected 15 services directly through their APIs instead, so the systems on this page can run on their own and trust their numbers.</p>
+    <div class="api-grid">
+<div class="api-group"><h3>Customers &amp; revenue</h3><ul><li><strong>Intercom</strong><span>every signup, its source, country, and plan</span></li><li><strong>Mixpanel</strong><span>onboarding funnels and test arms</span></li><li><strong>RevenueCat</strong><span>mobile trials, purchases, and renewals</span></li><li><strong>App Store Connect</strong><span>Apple's subscription and download reports</span></li><li><strong>Kochava</strong><span>iOS install attribution and tracking consent</span></li></ul></div>
+<div class="api-group"><h3>Ads &amp; traffic</h3><ul><li><strong>Google Ads</strong><span>spend and results by campaign</span></li><li><strong>Apple Ads</strong><span>spend, installs, and every budget or bid change</span></li><li><strong>GA4</strong><span>web traffic, signups, and checkout</span></li><li><strong>Search Console</strong><span>Google clicks and rankings by page and query</span></li></ul></div>
+<div class="api-group"><h3>Market &amp; search</h3><ul><li><strong>Ahrefs</strong><span>search demand and AI-answer visibility</span></li><li><strong>Appfigures</strong><span>competitor ratings, reviews, and rankings</span></li></ul></div>
+<div class="api-group"><h3>Where results go</h3><ul><li><strong>Braze</strong><span>per-user data for personalized email</span></li><li><strong>SendGrid</strong><span>the weekly email send</span></li><li><strong>Google Sheets</strong><span>the team's spend tracker</span></li><li><strong>GitHub Actions</strong><span>jobs that run in the cloud</span></li></ul></div>
+    </div>
+    <div class="api-compare">
+      <div class="api-compare-head">
+        <h3>Why direct APIs instead of MCP connectors</h3>
+        <p>MCP connectors are still the right tool for quick questions in a chat and for actions a person is watching, like filing a Linear ticket, posting in Slack, or editing a Webflow page. Anything that runs on a schedule or feeds a number to leadership goes through the API.</p>
+      </div>
+      <div class="api-why-grid"><div class="api-why"><strong>Runs with nobody there</strong><p>Jobs run on a schedule at 6 a.m. or every 15 minutes. An MCP tool needs a live chat session, and an unattended run declines it.</p></div><div class="api-why"><strong>Pulls the whole dataset</strong><p>A script pages through every row and every account. Apple Ads alone spans four ad accounts, and missing one would drop a whole campaign from the numbers.</p></div><div class="api-why"><strong>Same numbers every time</strong><p>The same script returns the same figures, saved to a file, and they match the platform's own console to the dollar.</p></div><div class="api-why"><strong>Reaches what MCPs don't</strong><p>Apple Ads change history, Apple's raw subscription reports, and Mixpanel's full event export have no MCP equivalent.</p></div><div class="api-why"><strong>Costs less to run</strong><p>Millions of rows go to code, not into the model. The AI reads only the summary it needs.</p></div></div>
     </div>
   </div>
 </section>
@@ -447,115 +569,194 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   <div class="wrap">
     <p class="section-kicker">Selected systems</p>
     <h2 class="section-title">Systems that run every week</h2>
-    <p class="section-intro">These run on a schedule, remember what happened last cycle, and feed decisions people are already making.</p>
+    <p class="section-intro">Each of these started as a specific problem. They run on a schedule, keep a record of the last cycle, and feed decisions people are already making.</p>
     <div class="case-grid">
 
-      <article class="case-card featured-case">
-        <span class="case-kicker">AEO + AI-answer visibility</span>
-        <h3>AEO Watchdog</h3>
-        <p>Runs every week. It checks how AI assistants answer the questions buyers ask, finds the ones where we don't come up, works out why, decides what to do about each one, writes the fix, publishes it to staging, and checks the following week to see whether the answer changed.</p>
+      <article class="case-card acc-1 featured-case">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">AEO + AI-answer visibility</span>
+        <h3>AEO Watchdog</h3></div><div class="case-stat"><strong>596</strong><span>live posts matched to every proposed fix</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">More buyers now ask an AI assistant which app to use. There was no way to see where Freedom appeared in those answers, why a competitor was cited instead, or whether a fix had any effect. The tools that measure AI visibility stop at a list of gaps.</p>
+        <span class="case-label">What I built</span>
+        <p class="built">A weekly system that checks how AI assistants answer buyers' questions, finds the ones where Freedom doesn't appear, works out why, drafts the fix, stages it, and checks the next week whether the answer changed.</p>
+        <details class="how"><summary>How it works · 7 parts</summary>
         <ul>
-          <li><strong>Two things get measured:</strong> being named in an AI answer, and being cited as a source underneath it. Those move independently, so neither one stands in for the other.</li>
-          <li><strong>Three sensing layers:</strong> Brand Radar for model-level visibility, a broad SERP and AI-Overview proxy for query breadth, and a directional Claude layer that covers the blind spot the other two have.</li>
-          <li><strong>The question set maintains itself:</strong> a curated core plus a long tail that expands and prunes on its own. Discovery runs on the cheaper data layer. Promoting a question into the scarce core set is still my call.</li>
-          <li><strong>Each gap becomes specific work:</strong> classified into an action lane, then checked against a live inventory of 596 posts, current schema and real URLs before anything gets written.</li>
-          <li><strong>The backlog has a memory:</strong> moves sit in a persistent list where recurrence raises priority. Greenlight sends a job to generation and opens a deduped Linear issue. Dismiss can resurface later. Kill is permanent, and discovery enforces it.</li>
-          <li><strong>The output is finished work, not a to-do list:</strong> existing pages get read and updated in place, new pages get built from CMS fields, and a move that isn't a page becomes the actual draft, brief or outreach ask. Generated copy goes through the humanizer and brand rules before it reaches staging.</li>
-          <li><strong>The loop closes:</strong> one approval batch per run, then the next cycle checks cited-pool presence, distinct-answer appearance, and whether that specific published change moved the answer.</li>
+          <li><strong>Two measures, kept apart:</strong> being named in an AI answer, and being cited as a source under it. They move independently, so neither stands in for the other.</li>
+          <li><strong>Three data sources:</strong> Ahrefs Brand Radar for ChatGPT, Gemini, Perplexity, and Google AI Overviews; a broader search-results check for queries that trigger an AI Overview; and a directional Claude check, since Brand Radar doesn't cover Claude.</li>
+          <li><strong>A question set that updates itself:</strong> a fixed core of tracked prompts plus a long tail discovered from search data each week. I decide what gets promoted into the core, because core checks are limited.</li>
+          <li><strong>Fixes tied to real pages:</strong> every gap is matched against a live inventory of 596 published posts, with their headings and schema, so each proposed fix names a real URL.</li>
+          <li><strong>A backlog with history:</strong> gaps that keep recurring rise in priority. Greenlight opens a Linear issue, Dismiss snoozes the item, and Kill removes it for good, including from future discovery.</li>
+          <li><strong>Drafts ready for review:</strong> existing pages are updated in place, new pages are built from CMS fields, and anything that isn't a page becomes a draft or brief. Generated copy goes through the humanize and brand rules before it reaches staging.</li>
+          <li><strong>A closed loop:</strong> one approval batch per run, and the following run checks whether that specific change affected the answer.</li>
         </ul>
-        <p><strong>What stays human:</strong> promotion into the core prompt set, final approval, anything involving another person, and disclosed community participation.</p>
-        <div class="business-value"><strong>Business value:</strong> AI answers are a new distribution channel with no obvious way to measure them. This makes them measurable and shortens the gap between spotting a visibility problem and doing something about it.</div>
-        <div class="outcome"><strong>The hard part:</strong> measurement was never it. Plenty of tools will tell you where you're invisible in AI answers. Getting from that list to a published page and back to a measurement is where these projects usually stop.</div>
+        <p><strong>What stays with a person:</strong> which prompts are tracked, final approval, and anything that involves contacting someone.</p>
+        </details>
+        <div class="business-value"><strong>Result</strong> AI answers became a channel Freedom can measure every week, with a prioritized list of fixes attached to real pages.</div>
       </article>
 
-      <article class="case-card featured-case">
-        <span class="case-kicker">Competitive intelligence + growth strategy</span>
-        <h3>Weekly competitive intelligence</h3>
-        <p>A Monday morning report, assembled without me, from nine live sources, in Google Drive by 8:15 a.m. ET. AEO Watchdog output is one of the nine. The rest is what competitors and the category are doing, read against our own growth priorities.</p>
+      <article class="case-card acc-2 featured-case">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Competitive intelligence + growth strategy</span>
+        <h3>Weekly competitive intelligence</h3></div><div class="case-stat"><strong>9</strong><span>sources read every Monday</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">Competitive research was redone by hand before strategy conversations. When it was done, it tended to fail one of two ways: it collected everything and recommended nothing, or it recommended confidently from out-of-date data.</p>
+        <span class="case-label">What I built</span>
+        <p class="built">A Monday report, assembled without me and in Google Drive by 8:15 a.m. ET, that reads competitors and the category against our own growth priorities.</p>
+        <details class="how"><summary>How it works · 7 parts</summary>
         <ul>
-          <li><strong>Every recommendation has to survive one question:</strong> does this help signup-to-trial conversion? Installs on their own don't count. Where there is a path, the report spells out the reasoning so leadership can argue with it instead of taking it on trust.</li>
-          <li><strong>Product and funnel changes count as competitive signals:</strong> onboarding, first run, signup flow, pricing steps, cancellation changes and funnel architecture often matter more than a feature announcement, because they change the economics rather than the marketing.</li>
-          <li><strong>Nine sources:</strong> app-store data and reviews, Meta Ads Library, Reddit, competitor blogs and press pages, App Store and Play release notes, news, social and funding, organic search movement, Apple and Google platform announcements, and AI-answer visibility.</li>
-          <li><strong>Fetching is separate from writing:</strong> six scheduled jobs pull the API and scraped data before the report gets assembled, so one slow source doesn't hold up everything behind it.</li>
-          <li><strong>There is a freshness contract:</strong> data that is missing, malformed or more than 36 hours old triggers a live re-fetch. A source is only marked unavailable after that second attempt fails, and the report prints the error.</li>
-          <li><strong>What comes out:</strong> an executive summary, a competitor scoreboard, deep dives on anything material, category and platform watch, and three to five recommended actions with owners, target dates and a definition of success.</li>
-          <li><strong>It remembers what has gone wrong before:</strong> ratings stay separate from written reviews, sample sentiment never gets presented as a store rating, competitor facts are pinned, and a failed fetch never turns into an invented number that looks fresh.</li>
-          <li><strong>It stays decoupled from AEO Watchdog:</strong> it reads the Watchdog's finished output as one signal but doesn't run or own it. A broken report can't take out a week of AI-visibility tracking.</li>
+          <li><strong>Nine sources:</strong> app store data and reviews, the Meta Ads Library, Reddit, competitor blogs and press pages, App Store and Play release notes, news and funding, organic search movement, Apple and Google platform announcements, and AI-answer visibility from AEO Watchdog.</li>
+          <li><strong>Fetching runs separately from writing:</strong> scheduled jobs pull each source before the report is assembled, so one slow or failed source doesn't hold up the rest.</li>
+          <li><strong>Freshness rules:</strong> data that's missing, malformed, or more than 36 hours old triggers a re-fetch. A source is only marked unavailable after the second attempt fails, and the report shows the error.</li>
+          <li><strong>One test for every recommendation:</strong> does it help signup-to-trial conversion? Competitors' onboarding, signup, pricing, and cancellation changes are tracked as closely as feature launches, because they change the economics.</li>
+          <li><strong>Creative teardown:</strong> a weekly pull of competitors' highest-impression Meta ads, grouped by message, with counter-briefs drafted for Freedom's creative team.</li>
+          <li><strong>Recommendations with owners:</strong> each report ends with three to five actions, each with an owner, a target date, and a definition of success.</li>
+          <li><strong>Rules from past mistakes:</strong> app ratings are kept separate from written reviews, competitor app IDs and domains are pinned, a failed fetch is never replaced with an estimate, and an advertiser with no ads is reported as zero rather than as an error.</li>
         </ul>
-        <div class="business-value"><strong>Business value:</strong> leadership gets a current read on competitors, category shifts and acquisition pressure without anyone rebuilding the research each week, and changes in positioning, product, funnel strategy or paid creative show up early enough to respond to.</div>
-        <div class="outcome"><strong>The hard part:</strong> competitive intelligence usually fails in one of two directions. It collects everything and recommends nothing, or it recommends confidently from stale data. The funnel filter and the freshness contract exist to block one failure each.</div>
+        </details>
+        <div class="business-value"><strong>Result</strong> Leadership gets a current view of competitors every Monday without anyone rebuilding the research, early enough to respond to changes in positioning, pricing, funnel design, or paid creative.</div>
       </article>
 
-      <article class="case-card">
-        <span class="case-kicker">Growth analytics + scoring</span>
-        <h3>Signup quality and leadership reporting</h3>
-        <p>Weekly scoring and leadership reporting for a consumer SaaS business with more than 4 million users and 2,000+ signups a day. User-level data at that volume behaves differently from a few hundred enterprise accounts, and the model has to hold up week after week without anyone hand-cleaning a cohort.</p>
+      <article class="case-card acc-3">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Growth analytics + scoring</span>
+        <h3>Signup quality and leadership reporting</h3></div><div class="case-stat"><strong>16</strong><span>signals scored on every signup</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">At more than 2,000 signups a day, volume was easy to track and quality wasn't. Different teams also used "activation" to mean different things, and at that volume nobody catches the mismatch by eye.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 5 parts</summary>
         <ul>
-          <li>Every weekly signup cohort gets scored by a multi-signal model tied to observed conversion bands.</li>
-          <li>Activation and winback target lists come out of the same run, so the analysis feeds lifecycle work instead of sitting in a doc.</li>
-          <li>The weekly leadership report keeps several activation definitions apart and labels each one, because they don't mean the same thing.</li>
-          <li>Versioned logic, historical cohorts and anomaly guards stop an unusual week from quietly rewriting the model.</li>
+          <li>A signup quality score built from 16 signals that sorts every weekly cohort into Hot, Warm, Cool, and Cold bands tied to observed conversion rates.</li>
+          <li>Activation and winback target lists from the same weekly run, ready for lifecycle email.</li>
+          <li>Versioned scoring with historical cohorts, so every change to the model is deliberate and documented. In October 2026 the scoring was revised so the Cold band's conversion rate is measured directly, and a break in mobile data was patched on the marketing side without waiting on engineering.</li>
+          <li>The Freedom Weekly, a Thursday leadership report with its own page for every issue and an index of past issues. It includes the team's scorecard as reported, web signup sources from GA4, the iOS subscription flow from App Store Connect, and a readout of each live onboarding test with significance tables.</li>
+          <li>Activation definitions labeled and kept separate in every report.</li>
         </ul>
-        <div class="business-value"><strong>Business value:</strong> growth gets a straight answer on who to activate or win back, whether acquisition quality is drifting, and where leadership should be spending attention.</div>
-        <div class="outcome"><strong>The hard part:</strong> definitions. Two people can both say "activated" and mean different things, and at 2,000 signups a day nobody catches that by eye.</div>
+        </details>
+        <div class="business-value"><strong>Result</strong> A weekly answer on who to activate or win back, whether signup quality is drifting, and how each live test is affecting the numbers.</div>
       </article>
 
-      <article class="case-card">
-        <span class="case-kicker">Lifecycle + product feedback</span>
-        <h3>Personalized weekly behavior report</h3>
-        <p>A weekly report sent to users, built from data that was never stored as a weekly number.</p>
+      <article class="case-card acc-4">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker"><span class="nocaps">iOS</span> analytics</span>
+        <h3>App Store data pipeline</h3></div><div class="case-stat"><strong>365+</strong><span>days of Apple history kept past Apple's cutoff</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">Most iOS signups show up in web analytics as Direct, so iOS acquisition is close to invisible there. Apple also keeps its daily subscription event reports for only 365 days, so long-run retention questions couldn't be answered.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 3 parts</summary>
         <ul>
-          <li>Weekly behavior is derived from the difference between two reliable snapshots.</li>
-          <li>Safe reruns, hashed archival identifiers and freshness checks underneath it.</li>
-          <li>Delivery is spread across the week, and everyone still sees the same completed reporting period.</li>
-          <li>Separate variants for premium, freemium, zero-week and no-session states.</li>
-          <li>Where the value shown is modeled rather than measured, the copy says so and under-claims on purpose.</li>
+          <li>Daily jobs that pull Apple's subscription event, subscriber, and analytics reports through the App Store Connect API and archive them, so first-renewal cohorts become measurable once a full year has been collected.</li>
+          <li>A weekly rollup of first-time downloads by source (App Store search, browse, app referrers, and web referrers) and by country, which feeds the leadership report.</li>
+          <li>Analysis on top of it: first-year cancellations on iOS annual plans turned out to be spread across the year, with a second peak at Apple's renewal reminder, rather than concentrated at month 12 as an earlier report had assumed.</li>
         </ul>
-        <div class="business-value"><strong>Business value:</strong> users see what the product did for them, which supports retention and creates a natural upgrade or winback moment, without adding another engagement loop of the kind the product exists to reduce.</div>
-        <div class="outcome"><strong>The hard part:</strong> the privacy decision changed the data model, the data model changed what the copy could claim, and the delivery schedule changed both. None of it could be designed in sequence.</div>
+        </details>
+        <div class="business-value"><strong>Result</strong> iOS acquisition and retention questions are answered from Apple's own data, and the archive keeps history Apple would otherwise delete.</div>
       </article>
 
-      <article class="case-card">
-        <span class="case-kicker">Content + SEO/AEO operations</span>
-        <h3>Optimization and landing-page factory</h3>
-        <p>Finds the gaps worth filling, rewrites existing pages, and stages structured new ones without redesigning the page every time.</p>
+      <article class="case-card acc-1">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Forecasting</span>
+        <h3>Weekly new subscriptions projection</h3></div><div class="case-stat"><strong>3.2%</strong><span>average error by Friday</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">The team's weekly new-subscriptions number arrives after the week is over, and planning needed a reliable read earlier in the week.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 3 parts</summary>
         <ul>
-          <li>Content Scan and AEO playbooks surface the pages worth rescuing or rewriting first.</li>
-          <li>Humanizer and content plugins bring voice, evidence and anti-AI-tell rules into production.</li>
-          <li>The landing-page workflow separates generated content from the template, which only has to be designed once.</li>
-          <li>New work goes to staging for review before production.</li>
+          <li>A dashboard that projects the week's new subscriptions from Monday-to-Wednesday daily figures, using day-of-week patterns from complete weeks and calibrated to the numbers the team reports.</li>
+          <li>Refreshed every morning by a scheduled task, with a track record that compares each projection with the final figure.</li>
+          <li>Backtested error: 5.5% on average from Monday to Wednesday data, and 3.2% by Friday.</li>
         </ul>
-        <div class="business-value"><strong>Business value:</strong> search and AI-visibility gaps turn into work faster, weak pages that can still recover get priority, and a new high-intent page costs a fraction of what it used to.</div>
-        <div class="outcome"><strong>The hard part:</strong> knowing where to stop automating. The template is worth handing to a machine. Anywhere brand, evidence or publishing risk is involved, a person still reads it before it goes out.</div>
+        </details>
+        <div class="business-value"><strong>Result</strong> A weekly number the team can plan around by Wednesday, with its own accuracy shown on the same page.</div>
       </article>
 
-      <article class="case-card">
-        <span class="case-kicker">Agent-readable knowledge</span>
-        <h3>OKF bundle + Explorer</h3>
-        <p>A test of whether agent-readable knowledge is worth building. The bundle turns company knowledge into plain files an agent can fetch directly. The Explorer shows what happens when one tries.</p>
+      <article class="case-card acc-2">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Paid media + launches</span>
+        <h3>Spend tracking and launch monitoring</h3></div><div class="case-stat"><strong>15 min</strong><span>between launch-day checks</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">Paid media spend lived in two ad consoles and a hand-kept spreadsheet, so the return on each channel was weeks out of date. Product launches had the same gap: nobody could see whether a release was working until the weekly report.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 3 parts</summary>
         <ul>
-          <li>Built to Google Cloud's Open Knowledge Format v0.1: one concept per Markdown file, YAML frontmatter, organized into product, concepts, playbooks and comparisons.</li>
-          <li>The bundle holds 39 concepts generated from AEO Watchdog research and published as <code>text/markdown</code> for direct retrieval rather than page scraping.</li>
-          <li>The Explorer embeds all 39 and retrieves across both frontmatter and body using keyword overlap.</li>
-          <li>Retrieved concepts appear as cards before the answer is generated, so you can see the evidence it used.</li>
-          <li>The answer is synthesized from those retrieved concepts only, with no outside model knowledge.</li>
-          <li>A weak or empty retrieval is the most useful result: it names a gap in the bundle on the spot.</li>
+          <li>Direct connections to the Google Ads and Apple Ads APIs that write each week's spend and return into the team's spend tracker every Monday, matched to the console figures to the dollar.</li>
+          <li>Apple Ads change history in the same tool, so a move in spend or downloads is checked against budget and bid changes before anyone reads it as demand.</li>
+          <li>A launch monitor for the November 2026 desktop app release that checks the new upgrade path every 15 minutes and feeds a live dashboard the team keeps open on launch day.</li>
         </ul>
-        <div class="business-value"><strong>Business value:</strong> company knowledge becomes easier for agents to pull, and the team can find weak or missing concepts before they turn into visibility problems.</div>
-        <div class="outcome"><strong>The hard part:</strong> anyone can claim their content is structured for agents. Very few can show you the retrieval that proves it, and the retrieval is the only part a buyer's model will ever see.</div>
+        </details>
+        <div class="business-value"><strong>Result</strong> Channel returns are current every week without manual entry, and a launch problem shows up within the hour instead of at the next report.</div>
       </article>
 
-      <article class="case-card">
-        <span class="case-kicker">Decision science</span>
-        <h3>Research and diagnostic analysis</h3>
-        <p>Not everything should be a system. Some questions get asked once, and for those the bar is that the source data, the definitions and the reasoning can all be checked afterward.</p>
+      <article class="case-card acc-3">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Lifecycle + product feedback</span>
+        <h3>Personalized weekly behavior report</h3></div><div class="case-stat"><strong>6</strong><span>email variants, free to paid</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">People use Freedom on faith. Nothing in their week shows them the time the product gave back, and the usual fix, an in-app dashboard with streaks, would add one more thing to check, which is the opposite of what the product is for.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 5 parts</summary>
         <ul>
-          <li>Growth diagnoses separate market demand from distribution changes and funnel effects.</li>
-          <li>Cohort analysis corrects event semantics and right-censoring before anyone draws a conclusion.</li>
-          <li>Recommendations label measured facts, modeled estimates and directional evidence separately.</li>
+          <li>A weekly email built from data that was never stored as a weekly number: each user's week is calculated from the difference between two snapshots of their lifetime counters.</li>
+          <li>Snapshots pushed to Braze as custom attributes, with safe reruns, hashed identifiers in the archive, and freshness checks.</li>
+          <li>Six variants covering free and paid, active and dormant users, including a winback module for about 27,700 lapsed-trial users whose scheduled sessions are still on their accounts.</li>
+          <li>Delivery spread across the week, with every user seeing the same completed Monday-to-Sunday period.</li>
+          <li>Where a number is modeled rather than measured, such as hours of attention recovered, the copy says so and errs low.</li>
         </ul>
-        <div class="business-value"><strong>Business value:</strong> money and engineering time stop going to the wrong problem, because a market change, a distribution loss and a funnel break get separated before anyone decides.</div>
-        <div class="outcome"><strong>The hard part:</strong> staying honest about the error bars when the room wants a clean answer. Every one of these ends with the conditions under which the conclusion would be wrong, and that section has been right often enough to keep writing it.</div>
+        </details>
+        <div class="business-value"><strong>Result</strong> One email that shows each user what Freedom did for them and also works as an upgrade, re-engagement, and winback message, without adding an engagement loop.</div>
+      </article>
+
+      <article class="case-card acc-4">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Content + SEO/AEO operations</span>
+        <h3>Optimization and landing-page factory</h3></div><div class="case-stat"><strong>1</strong><span>template, designed once</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">Much of the older blog no longer ranks, and new high-intent pages were slow to build because each one needed its own design work.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 4 parts</summary>
+        <ul>
+          <li>Content Scan and AEO playbooks that rank which pages are worth rewriting first and which gaps need a new page.</li>
+          <li>The humanize and content plugins, which apply voice, evidence, and AI-tell rules to everything produced.</li>
+          <li>A landing-page workflow that keeps generated content separate from the template, so the template is designed once. In 2026 it was used for SEO how-to pages and a student landing page for a university partnership.</li>
+          <li>Every new page goes to staging for review before production.</li>
+        </ul>
+        </details>
+        <div class="business-value"><strong>Result</strong> Search and AI-visibility gaps turn into staged pages faster, and a person still reads anything with brand, evidence, or publishing risk before it goes live.</div>
+      </article>
+
+      <article class="case-card acc-1">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Agent-readable knowledge</span>
+        <h3>OKF bundle + Explorer</h3></div><div class="case-stat"><strong>39</strong><span>concepts live at freedom.to/okf</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">AI assistants learn about a product mostly by scraping pages written for people. Freedom had no structured description of itself that an agent could fetch directly, and no way to see what an agent would retrieve.</p>
+        <span class="case-label">What I built</span>
+        
+        <details class="how"><summary>How it works · 4 parts</summary>
+        <ul>
+          <li>A knowledge bundle in Google Cloud's Open Knowledge Format v0.1: one concept per Markdown file with YAML frontmatter, organized into product, concepts, playbooks, and comparisons.</li>
+          <li>39 concepts, generated from AEO Watchdog research, live at freedom.to/okf since July 2026 alongside an llms.txt file, and served as <code>text/markdown</code> for direct retrieval.</li>
+          <li>An Explorer that retrieves across the bundle's frontmatter and body text, shows the matching concepts as cards before answering, and answers only from those concepts.</li>
+          <li>A weak or empty retrieval points to a specific gap in the bundle.</li>
+        </ul>
+        </details>
+        <div class="business-value"><strong>Result</strong> Agents can fetch Freedom's own description of the product, and the team can find weak or missing concepts before they show up as visibility problems.</div>
+      </article>
+
+      <article class="case-card acc-2">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Decision science</span>
+        <h3>Research and diagnostic analysis</h3></div><div class="case-stat"><strong>2–3x</strong><span>Apple's download claims vs the holdout</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">Some questions are asked once and don't need a system, but the answer still has to be checkable afterward. Apparent drops are often tracking changes, and ad platforms report their own results generously.</p>
+        <span class="case-label">Examples from 2026</span>
+        
+        <details class="how"><summary>5 examples from 2026</summary>
+        <ul>
+          <li>Apple Ads holdout tests in several markets: pausing campaigns and comparing with unadvertised controls showed Apple claiming two to three times as many downloads as the holdout could attribute to the ads. A follow-up read across every platform, because mobile signups often pay on the web, found the extra signups were real but the extra paying customers weren't measurable, so the campaigns stayed off.</li>
+          <li>A fall in ChatGPT referral traffic in October 2026, traced to ChatGPT no longer passing tracking data rather than to lost visitors.</li>
+          <li>An apparent 53% collapse in web traffic in November 2026, flagged by GA4's own AI summary, traced to about 2,000 automated sessions a day dropping out. Web signups never moved, so the report rules were changed to stop reading session-based rates across that date.</li>
+          <li>A web checkout change that added an address step, checked against the same weeks a year earlier. Most of the US dip matched last year's seasonal dip, and the remainder was too small to separate from noise, so it became a cheap test instead of a fix.</li>
+          <li>Cohort analyses that correct event definitions and right-censoring before drawing conclusions, which removed a "conversions are slowing" story that the data didn't support.</li>
+        </ul>
+        </details>
+        <div class="business-value"><strong>Result</strong> Money and engineering time go to the real problem. Each analysis separates measured facts, modeled estimates, and directional evidence, and states the conditions under which its conclusion would be wrong.</div>
       </article>
 
     </div>
@@ -566,28 +767,28 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <section class="alt">
   <div class="wrap">
     <p class="section-kicker">Skills, plugins &amp; company memory</p>
-    <h2 class="section-title">The company's memory, stored with the tools</h2>
-    <p class="section-intro">The models are the least valuable part. Most of what makes these systems work is the material around them: product facts, metric definitions, source rules, voice standards, research context, and a record of mistakes that should stay fixed once they are fixed.</p>
+    <h2 class="section-title">Skills, plugins, and shared knowledge</h2>
+    <p class="section-intro">The model is the smallest part of these systems. Most of what makes them work is the material around it: product facts, metric definitions, source rules, voice standards, research context, and a record of mistakes that stay fixed once they're fixed.</p>
     <div class="feature">
       <div class="feature-copy">
         <h3>What gets packaged</h3>
-        <p>Decisions I keep making get written into skills and plugins, so a new workflow starts with the rules already loaded.</p>
+        <p>Decisions I keep making get written into skills and plugins, so a new workflow starts with the rules loaded.</p>
         <ul>
-          <li><strong>Humanizer plugin:</strong> plain-language editing, AI-tell detection, claim discipline and verification.</li>
-          <li><strong>Content production plugin:</strong> brand context, research standards, publishing rules and production workflows.</li>
-          <li><strong>SEO/AEO plugin:</strong> AEO Watchdog and content-scan tools bundled with the business context they need.</li>
-          <li><strong>Custom GPTs and skills:</strong> research, citation checks, schema, internal linking, AEO structure, competitive positioning and technical publishing.</li>
+          <li><strong>freedom-content plugin (shared with the team):</strong> Humanize, which catches AI writing patterns and runs a six-step check before returning a draft; Give Check, which reviews customer-facing work for what it gives the customer; Value Check, which asks whether a plan, offer, or feature gives people something they can't easily get elsewhere; Content Scan; and a Veo animated-ad skill. Humanize also carries a separate set of rules for ad and video scripts, such as spoken lines short enough to say in one breath and proof before features.</li>
+          <li><strong>freedom-pipeline plugin (my own setup):</strong> AEO Watchdog and the tools that depend on my scheduled data jobs. Anything that only runs on my machine stays out of the shared plugin so it never breaks for a teammate.</li>
+          <li><strong>Custom GPTs and skills:</strong> research, citation checks, AEO structure, competitive positioning, technical publishing, and App Store release notes.</li>
+          <li><strong>AI Tells Field Guide:</strong> a reference page for the team, so the same writing standard applies to work nobody ran through a tool.</li>
         </ul>
       </div>
       <div class="feature-side">
         <h3>Shared memory</h3>
         <p>Every job reads the same facts and rules, so an automation starts from what the company already knows rather than from an empty prompt.</p>
         <div class="memory-list">
-          <div class="memory-item"><strong>Product truth</strong><span>Stable facts, URLs, pricing rules and platform distinctions.</span></div>
-          <div class="memory-item"><strong>Research libraries</strong><span>Company-specific evidence kept apart from the broader attention and habit literature.</span></div>
-          <div class="memory-item"><strong>Failure modes</strong><span>Ratings versus reviews, stale data, wrong domains, schema ambiguity and permissions failures become permanent checks the moment they're caught.</span></div>
-          <div class="memory-item"><strong>Decision definitions</strong><span>Metrics that look alike but mean different things are pinned, so a later report can't quietly swap one for the other.</span></div>
-          <div class="memory-item"><strong>Agent-readable knowledge</strong><span>An OKF bundle exposes structured company knowledge to agents directly, and the Explorer tests whether the right concept comes back for a real question.</span></div>
+          <div class="memory-item"><strong>Product facts</strong><span>Stable facts, URLs, pricing rules, and platform differences.</span></div>
+          <div class="memory-item"><strong>Research libraries</strong><span>Freedom-specific evidence kept separate from the broader attention and habit research.</span></div>
+          <div class="memory-item"><strong>Failure modes</strong><span>Ratings vs reviews, stale data, wrong domains, schema problems, and permission failures become permanent checks once they're caught.</span></div>
+          <div class="memory-item"><strong>Metric definitions</strong><span>Metrics that look alike but mean different things are pinned, so a later report can't swap one for the other.</span></div>
+          <div class="memory-item"><strong>Agent-readable knowledge</strong><span>The OKF bundle gives agents structured company knowledge directly, and the Explorer tests whether the right concept comes back for a real question.</span></div>
         </div>
       </div>
     </div>
@@ -598,13 +799,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <section class="alt">
   <div class="wrap">
     <p class="section-kicker">Operating footprint</p>
-    <h2 class="section-title">The infrastructure behind the work</h2>
-    <p class="section-intro">None of this is a prompt saved in a doc. It runs: scheduled jobs, recurring production systems, dashboards people check, plugins other work depends on, and shared memory underneath all of it.</p>
+    <h2 class="section-title">What runs on a schedule</h2>
+    <p class="section-intro">These are running systems, not saved prompts: scheduled jobs, recurring reports, dashboards people check, plugins the team installs, and the shared knowledge underneath them.</p>
     <div class="stats-grid stats-secondary">
-      <div class="stat"><strong>14</strong><span>unattended jobs in the operating layer</span></div>
-      <div class="stat"><strong>4</strong><span>core systems on recurring schedules</span></div>
-      <div class="stat"><strong>3</strong><span>reusable plugin packages carrying skills and context</span></div>
-      <div class="stat"><strong>5</strong><span>persistent decision dashboards</span></div>
+      <div class="stat"><strong>16</strong><span>scheduled data jobs running unattended</span></div>
+      <div class="stat"><strong>596</strong><span>published posts indexed for AEO fixes</span></div>
+      <div class="stat"><strong>2</strong><span>plugin packages carrying skills and context</span></div>
+      <div class="stat"><strong>39</strong><span>concepts in the live OKF bundle</span></div>
     </div>
   </div>
 </section>
@@ -613,13 +814,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <section>
   <div class="wrap">
     <p class="section-kicker">How I work</p>
-    <h2 class="section-title">From a vague problem to something that runs</h2>
-    <p class="section-intro">Automation holds up only when the definitions, the source checks and the review points are written down. This is the order I do it in.</p>
+    <h2 class="section-title">How I approach a project</h2>
+    <p class="section-intro">Automation only holds up when the definitions, source checks, and review points are written down first. This is the order I work in.</p>
     <div class="workflow">
       <div class="step"><b>01</b><strong>Define</strong><span>Name the decision, and what a wrong answer looks like.</span></div>
       <div class="step"><b>02</b><strong>Verify</strong><span>Check what the source data means before trusting it.</span></div>
-      <div class="step"><b>03</b><strong>Model</strong><span>Separate facts, assumptions and derived measures.</span></div>
-      <div class="step"><b>04</b><strong>Automate</strong><span>Use the cheapest layer that is reliable.</span></div>
+      <div class="step"><b>03</b><strong>Model</strong><span>Separate facts, assumptions, and derived measures.</span></div>
+      <div class="step"><b>04</b><strong>Automate</strong><span>Use the cheapest method that's reliable.</span></div>
       <div class="step"><b>05</b><strong>Stage</strong><span>Put the output where a person can check it.</span></div>
       <div class="step"><b>06</b><strong>Measure</strong><span>See whether the action changed anything.</span></div>
       <div class="step"><b>07</b><strong>Codify</strong><span>Write the correction into the rules.</span></div>
@@ -631,30 +832,61 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <section id="products" class="dark">
   <div class="wrap">
     <p class="section-kicker">Product &amp; creative AI</p>
-    <h2 class="section-title">AI in the product itself</h2>
-    <p class="section-intro">I prototype customer-facing ideas too, where the model starts from real product context instead of general advice.</p>
+    <h2 class="section-title">Product prototypes</h2>
+    <p class="section-intro">I also prototype customer-facing features built on real product data, far enough along to judge before engineering time is committed.</p>
     <div class="case-grid">
-      <article class="case-card">
-        <span class="case-kicker">Behavior-change product</span>
-        <h3>Focus Coach</h3>
-        <p>Catches somebody at the moment they try to end a session early. It asks what is in the way, then cuts an oversized task down to something they can start in the next five minutes.</p>
+      <article class="case-card acc-3 featured-case">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">AI assistants as a product surface</span>
+        <h3>Freedom MCP: blocking from inside Claude and ChatGPT</h3></div><div class="case-stat"><strong>9</strong><span>tools working end to end</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">People increasingly plan their day inside an AI assistant. When someone tells an assistant "I need to focus," the assistant can't start a block, so the moment passes. Letting an assistant act on someone's devices also raises the stakes: it can't guess which sites to block, and it shouldn't sell.</p>
+        <span class="case-label">What I built</span>
+        <p class="built">A product spec and a working MCP server that lets Claude, ChatGPT, or any MCP client start a Freedom session, edit blocklists, see what's blocked, and end a session.</p>
+        <details class="how"><summary>How it works · 5 parts</summary>
         <ul>
-          <li>Product specification and system prompt, with the tone rules built into the behavior.</li>
-          <li>A session debrief loop and seeded user history for the demo.</li>
-          <li>Intervention logic grounded in procrastination research, with a strict no-guilt tone.</li>
+          <li>Nine tools running end to end against a test account, with the behavior rules enforced in the server so they hold whichever assistant calls it.</li>
+          <li>The assistant asks instead of guessing, and nothing starts until the person confirms a one-line summary tied to a single-use code.</li>
+          <li>One offer per conversation when someone says they're distracted, and none when Freedom isn't installed or the person is in distress.</li>
+          <li>Blocklist and device names are treated as labels, never as instructions, so a name can't steer the assistant.</li>
+          <li>Free-plan limits return the upgrade message and a free alternative, and a request that fits the free plan never mentions Premium.</li>
         </ul>
-        <div class="business-value"><strong>Intended business value:</strong> better session completion and retention, by making the product useful at the one moment it currently isn't.</div>
+        </details>
+        <div class="business-value"><strong>Intended result</strong> Freedom available at the moment someone asks an assistant for help focusing, with sign-in and the production API as the remaining engineering work.</div>
       </article>
-      <article class="case-card">
-        <span class="case-kicker">Generative audio</span>
-        <h3>Sage: adaptive focus music</h3>
-        <p>A focus-music engine that composes in the browser for the exact length of a work session, develops as the session goes, and resolves when it ends.</p>
+      <article class="case-card acc-4">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Behavior-change product</span>
+        <h3>Focus Coach</h3></div><div class="case-stat"><strong>5 min</strong><span>to the next step someone can start</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">The moment someone tries to end a focus session early is the moment the product does the least for them.</p>
+        <span class="case-label">What I built</span>
+        <p class="built">A coach that steps in at that moment, asks what's in the way, and cuts an oversized task down to something the person can start in the next five minutes.</p>
+        <details class="how"><summary>How it works · 3 parts</summary>
         <ul>
-          <li>Composer-directed rules translated into engine behavior.</li>
-          <li>No vocals, no loops you would notice, and nothing that starts abruptly, because it is meant to be forgettable while you work.</li>
-          <li>Working prototype, research brief and an on-device development path.</li>
+          <li>Product spec and system prompt, with tone rules built into the behavior.</li>
+          <li>A session debrief and seeded user history for the demo.</li>
+          <li>Intervention logic based on procrastination research, with a strict no-guilt tone.</li>
         </ul>
-        <div class="business-value"><strong>Intended business value:</strong> differentiation and more value per session, from audio that runs on the device with no per-minute streaming cost.</div>
+        </details>
+        <div class="business-value"><strong>Intended result</strong> Better session completion and retention, from helping people at the moment they're about to quit.</div>
+      </article>
+      <article class="case-card acc-1">
+        <div class="case-head"><div class="case-titles"><span class="case-kicker">Generative audio</span>
+        <h3>Sage: focus music generated live for each session</h3></div><div class="case-stat"><strong>$0</strong><span>per-minute streaming cost</span></div></div>
+        <span class="case-label">The problem</span>
+        <p class="problem">Focus music comes as fixed tracks or streams. They loop, they don't know how long you plan to work, and streaming generated music means paying per minute for every listener.</p>
+        <span class="case-label">What I built</span>
+        <p class="built">A generative music engine that writes and plays new music in real time, on the listener's own device, shaped to the exact length of their session. It builds while they work and resolves on the final chord as the session ends. Specified for web, iOS, and Android from one shared composition core.</p>
+        <details class="how"><summary>How it works · 6 parts</summary>
+        <ul>
+          <li><strong>Composed note by note, live:</strong> every note is chosen in real time from harmony and rhythm rules I wrote as a composer, so nothing repeats and no two sessions sound the same.</li>
+          <li><strong>Shaped to the session:</strong> a calm start, a long steady middle that quietly rises, a lift near the end, then a wind-down. The home chord is held back the whole session and arrives only when the work is done.</li>
+          <li><strong>Built to stay in the background:</strong> no vocals, no loops, no drops, and no sudden sounds. Sustained voices are kept from clashing so nothing pulls attention.</li>
+          <li><strong>Four styles:</strong> Ambient, Lo-fi, Pulse, and Night Rain, each an ensemble of generated voices (pads, bells, plucks, electric piano, drums, rain).</li>
+          <li><strong>One core, every platform:</strong> the composition layer is pure data and arithmetic, so it ports unchanged. The spec runs it on web through the Web Audio API, natively on iOS through AVAudioEngine for locked-screen playback, and on Android through Oboe, with a shared reverb so it sounds the same everywhere.</li>
+          <li><strong>Grounded in research:</strong> the session arc follows a research brief on flow and focus music, and the working web demo already plays all four styles.</li>
+        </ul>
+        </details>
+        <div class="business-value"><strong>Intended result</strong> A Premium feature built around one promise: music that knows how long you're working, on every platform Freedom runs on, with no streaming bill.</div>
       </article>
     </div>
   </div>
@@ -664,14 +896,24 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <section id="work">
   <div class="wrap">
     <p class="section-kicker">Selected writing &amp; public work</p>
-    <h2 class="section-title">Writing, media and product work</h2>
-    <p class="section-intro">I came to this through growth, product marketing, content, media and music production. It matters, because AI systems eventually run into people, budgets, deadlines and taste, and none of those are engineering problems.</p>
+    <h2 class="section-title">Writing, media, and product work</h2>
+    <p class="section-intro">I came to AI work through growth, product marketing, content, media, and music production. AI systems eventually have to deal with people, budgets, deadlines, and taste, and that background is how I handle those parts.</p>
 
     <div class="writing-grid">
+      <a href="https://freedom.to/blog/ai-agent-burnout/" class="writing-item" target="_blank" rel="noopener noreferrer">
+        <span class="source">Freedom · 2026</span>
+        <h3>Managing AI Agents Is Still a Full-Time Job</h3>
+        <p>Why handing work to AI agents doesn't free up attention the way people expect, and what to do about it.</p>
+      </a>
       <a href="https://freedom.to/blog/ai-brain-rot/" class="writing-item" target="_blank" rel="noopener noreferrer">
         <span class="source">Freedom · 2026</span>
         <h3>AI Brain Rot: What It Is, What the MIT Study Found, and How to Fix It</h3>
-        <p>What the MIT study measured, and what it takes to use AI without handing over the thinking.</p>
+        <p>What the MIT study measured, and how to use AI without handing over the thinking.</p>
+      </a>
+      <a href="https://freedom.to/blog/freedom-vs-brick/" class="writing-item" target="_blank" rel="noopener noreferrer">
+        <span class="source">Freedom · 2026</span>
+        <h3>Freedom vs Brick: Similar Goal, Two Very Different Tools</h3>
+        <p>A product comparison written to be fair to the competitor, so readers trust the parts where Freedom comes out ahead.</p>
       </a>
       <a href="https://www.linkedin.com/pulse/mute-dashboard-do-something-philip-amalong/" class="writing-item" target="_blank" rel="noopener noreferrer">
         <span class="source">LinkedIn</span>
@@ -686,7 +928,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
       <a href="https://freedom.to/blog/generative-ai-and-the-arc-of-happiness-dr-paul-marsden/" class="writing-item" target="_blank" rel="noopener noreferrer">
         <span class="source">Freedom · 2023</span>
         <h3>Generative AI and the ARC of Happiness</h3>
-        <p>An interview with Dr. Paul Marsden on autonomy, relatedness and competence, and what generative AI does to each of them.</p>
+        <p>An interview with Dr. Paul Marsden on autonomy, relatedness, and competence, and what generative AI does to each of them.</p>
       </a>
     </div>
 
@@ -694,7 +936,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
       <article class="mini-card">
         <span class="tag">Podcast</span>
         <h3>Freedom Matters</h3>
-        <p>Created and produced 60 episodes on attention and behavior, and wrote the theme and episode scoring.</p>
+        <p>Co-created and produced 60 episodes on attention and behavior, and wrote the theme and episode scoring.</p>
         <a href="https://podcasts.apple.com/us/podcast/freedom-matters/id1524733320" class="link" target="_blank" rel="noopener noreferrer">Listen on Apple Podcasts</a>
       </article>
       <article class="mini-card">
@@ -705,8 +947,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
       </article>
       <article class="mini-card">
         <span class="tag">Broader work</span>
-        <h3>Content, brand, audience &amp; creative work</h3>
-        <p>Writing, behavior change, music, broadcast, product leadership and audience growth.</p>
+        <h3>Content, brand, audience, and creative work</h3>
+        <p>Writing, behavior change, music, broadcast, product leadership, and audience growth.</p>
+        <a href="https://drdork.github.io/content/" class="link">See the content portfolio</a>
       </article>
     </div>
 
@@ -728,23 +971,25 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
     <details>
       <summary>Selected Freedom writing archive</summary>
       <div class="archive">
-        <a href="https://freedom.to/blog/productivity-leads-to-joy/" target="_blank" rel="noopener noreferrer">Productivity’s Ultimate Reward: The Joy of Creating</a>
-        <a href="https://freedom.to/blog/how-to-block-pokemongo/" target="_blank" rel="noopener noreferrer">How to Block Pokémon Go</a>
-        <a href="https://freedom.to/blog/manifesto/" target="_blank" rel="noopener noreferrer">MANIFESTO</a>
-        <a href="https://freedom.to/blog/5-ambient-sound-apps-focus-productivity/" target="_blank" rel="noopener noreferrer">5 Ambient Sound Apps for Focus and Productivity</a>
-        <a href="https://freedom.to/blog/be-hyper-focused-with-block-all-except-freedoms-website-exceptions-feature/" target="_blank" rel="noopener noreferrer">Focus Better with Freedom’s Website Exceptions Feature</a>
-        <a href="https://freedom.to/blog/how-to-block-websites-on-chromebooks-and-linux-devices/" target="_blank" rel="noopener noreferrer">How to Block Websites on Chromebooks and Linux Devices</a>
-        <a href="https://freedom.to/blog/covid-19-work-from-home-resources/" target="_blank" rel="noopener noreferrer">COVID-19: Free Work-From-Home Resources for Focus and Calm</a>
-        <a href="https://freedom.to/blog/new-focus-sounds-now-on-the-freedom-dashboard/" target="_blank" rel="noopener noreferrer">New Focus Sounds: Now on the Freedom Dashboard</a>
-        <a href="https://freedom.to/blog/free-focus-music/" target="_blank" rel="noopener noreferrer">Free Focus Music</a>
-        <a href="https://freedom.to/blog/free-timer-for-work-and-study/" target="_blank" rel="noopener noreferrer">Free Timer for Work and Study</a>
-        <a href="https://freedom.to/blog/free-coffee-shop-sounds/" target="_blank" rel="noopener noreferrer">Free Coffee Shop Sounds</a>
-        <a href="https://freedom.to/blog/generative-ai-and-the-arc-of-happiness-dr-paul-marsden/" target="_blank" rel="noopener noreferrer">Generative AI and the ARC of Happiness</a>
-        <a href="https://freedom.to/blog/how-to-block-ads-with-freedom/" target="_blank" rel="noopener noreferrer">How to Block Ads with Freedom</a>
-        <a href="https://freedom.to/blog/freedom-and-4-hour-workweek/" target="_blank" rel="noopener noreferrer">The 4-Hour Workweek and Freedom</a>
-        <a href="https://freedom.to/blog/freedom-vs-bepresent/" target="_blank" rel="noopener noreferrer">Freedom vs BePresent</a>
-        <a href="https://freedom.to/blog/freedom-in-the-washington-post-2026/" target="_blank" rel="noopener noreferrer">From Study to Headline: Freedom in The Washington Post</a>
+        <a href="https://freedom.to/blog/freedom-vs-brick/" target="_blank" rel="noopener noreferrer">Freedom vs Brick: Similar Goal, Two Very Different Tools</a>
+        <a href="https://freedom.to/blog/ai-agent-burnout/" target="_blank" rel="noopener noreferrer">Managing AI Agents Is Still a Full-Time Job</a>
         <a href="https://freedom.to/blog/ai-brain-rot/" target="_blank" rel="noopener noreferrer">AI Brain Rot</a>
+        <a href="https://freedom.to/blog/freedom-in-the-washington-post-2026/" target="_blank" rel="noopener noreferrer">From Study to Headline: Freedom in The Washington Post</a>
+        <a href="https://freedom.to/blog/freedom-vs-bepresent/" target="_blank" rel="noopener noreferrer">Freedom vs BePresent</a>
+        <a href="https://freedom.to/blog/freedom-and-4-hour-workweek/" target="_blank" rel="noopener noreferrer">The 4-Hour Workweek and Freedom</a>
+        <a href="https://freedom.to/blog/how-to-block-ads-with-freedom/" target="_blank" rel="noopener noreferrer">How to Block Ads with Freedom</a>
+        <a href="https://freedom.to/blog/generative-ai-and-the-arc-of-happiness-dr-paul-marsden/" target="_blank" rel="noopener noreferrer">Generative AI and the ARC of Happiness</a>
+        <a href="https://freedom.to/blog/free-coffee-shop-sounds/" target="_blank" rel="noopener noreferrer">Free Coffee Shop Sounds</a>
+        <a href="https://freedom.to/blog/free-timer-for-work-and-study/" target="_blank" rel="noopener noreferrer">Free Timer for Work and Study</a>
+        <a href="https://freedom.to/blog/free-focus-music/" target="_blank" rel="noopener noreferrer">Free Focus Music</a>
+        <a href="https://freedom.to/blog/new-focus-sounds-now-on-the-freedom-dashboard/" target="_blank" rel="noopener noreferrer">New Focus Sounds: Now on the Freedom Dashboard</a>
+        <a href="https://freedom.to/blog/covid-19-work-from-home-resources/" target="_blank" rel="noopener noreferrer">COVID-19: Free Work-From-Home Resources for Focus and Calm</a>
+        <a href="https://freedom.to/blog/how-to-block-websites-on-chromebooks-and-linux-devices/" target="_blank" rel="noopener noreferrer">How to Block Websites on Chromebooks and Linux Devices</a>
+        <a href="https://freedom.to/blog/be-hyper-focused-with-block-all-except-freedoms-website-exceptions-feature/" target="_blank" rel="noopener noreferrer">Focus Better with Freedom’s Website Exceptions Feature</a>
+        <a href="https://freedom.to/blog/5-ambient-sound-apps-focus-productivity/" target="_blank" rel="noopener noreferrer">5 Ambient Sound Apps for Focus and Productivity</a>
+        <a href="https://freedom.to/blog/manifesto/" target="_blank" rel="noopener noreferrer">MANIFESTO</a>
+        <a href="https://freedom.to/blog/how-to-block-pokemongo/" target="_blank" rel="noopener noreferrer">How to Block Pokémon Go</a>
+        <a href="https://freedom.to/blog/productivity-leads-to-joy/" target="_blank" rel="noopener noreferrer">Productivity’s Ultimate Reward: The Joy of Creating</a>
       </div>
     </details>
   </div>
@@ -755,16 +1000,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   <div class="wrap lead-grid">
     <div>
       <p class="section-kicker">Leadership &amp; operating context</p>
-      <h2 class="section-title">The pattern behind the work</h2>
-      <p class="section-intro">The business problem comes first. I look for the place where judgment, data and repetition are all in the same room, then build something that makes the decision better and keeps improving as it runs.</p>
+      <h2 class="section-title">Background</h2>
+      <p class="section-intro">I start with the business problem. I look for work where judgment, data, and repetition overlap, then build something that improves the decision and gets better each time it runs.</p>
     </div>
     <div>
       <ul class="clean-list">
         <li>VP Marketing at Freedom, working across growth, product, analytics, content, paid and earned media, and brand.</li>
-        <li>Built a seven-person product marketing team at ReverbNation and helped grow annual subscription revenue run rate from $19M to $22M in six months.</li>
+        <li>Built a seven-person product marketing team at ReverbNation and helped grow the annual subscription revenue run rate from $19M to $22M in six months.</li>
         <li>Co-founded a venture-backed creator marketplace acquired by Steinway &amp; Sons, and later advised Steinway on media and technology.</li>
-        <li>Professor and department chair, teaching difficult material and building the people around me.</li>
-        <li>Producer and composer across broadcast, podcasts, live performance and branded media. It's why I care what a system feels like to the person on the other end of it.</li>
+        <li>Spent ten years as a professor and department chair, running a department and mentoring the faculty and students in it.</li>
+        <li>Producer and composer across broadcast, podcasts, live performance, and branded media. It's why I care what a system feels like to the person on the other end of it.</li>
       </ul>
     </div>
   </div>
@@ -774,8 +1019,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
   <div class="wrap closing-grid">
     <div>
       <p class="section-kicker">Contact</p>
-      <h2 class="section-title">I like AI problems with a real job attached.</h2>
-      <p class="section-intro">The best fit is live business data, existing systems, messy definitions, and people who have to trust the result.</p>
+      <h2 class="section-title">Get in touch</h2>
+      <p class="section-intro">The work I do best involves live business data, existing systems, messy definitions, and people who have to trust the result.</p>
     </div>
     <div class="closing-links">
       <a href="mailto:philamalong@gmail.com" class="button button-primary">Email Philip</a>
@@ -789,7 +1034,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; border-
 <footer>
   <div class="wrap">
     <span>© 2026 Philip Amalong</span>
-    <span>AI systems, growth, product and creative work</span>
+    <span>AI systems, growth, product, and creative work</span>
   </div>
 </footer>
 </body>
